@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "U.S. State Syphilis and Chlamydia Surveillance Panel, 2000–2024"
+version: "1.0.0"
+authors:
+  - family-names: "Lawal"
+    given-names: "Maruf"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0000-0002-8879-0267"
+    email: "maruflawal07@gmail.com"
+repository-code: "https://github.com/maruf-lawal/us-sti-surveillance-panel"
+license: CC-BY-4.0
+keywords:
+  - syphilis
+  - chlamydia
+  - congenital syphilis
+  - sexually transmitted infections
+  - public health surveillance
+  - United States
+  - state-level data
+  - CDC AtlasPlus
+references:
+  - type: database
+    title: "NCHHSTP AtlasPlus"
+    authors:
+      - name: "Centers for Disease Control and Prevention"
+    url: "https://www.cdc.gov/nchhstp/about/atlasplus.html"
+  - type: data
+    title: "Population Estimates Program, state population by characteristics"
+    authors:
+      - name: "U.S. Census Bureau"
+    url: "https://www.census.gov/programs-surveys/popest.html"

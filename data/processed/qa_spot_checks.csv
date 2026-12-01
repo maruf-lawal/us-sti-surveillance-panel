@@ -1,0 +1,23 @@
+geography,year,indicator,sex,panel,published,match,source
+United States,2024,chlamydia,both,1515985,1515985,True,"CDC STI Surveillance 2024 (Provisional), national table"
+United States,2024,chlamydia,male,564489,564489,True,CDC STI Surveillance 2024 (Provisional)
+United States,2024,chlamydia,female,943890,943890,True,CDC STI Surveillance 2024 (Provisional)
+United States,2020,chlamydia,both,1579885,1579885,True,CDC STI Surveillance 2024 (Provisional)
+United States,2024,ps_syphilis,both,41496,41496,True,CDC STI Surveillance 2024 (Provisional)
+United States,2024,ps_syphilis,male,29575,29575,True,CDC STI Surveillance 2024 (Provisional)
+United States,2023,ps_syphilis,both,53007,53007,True,CDC STI Surveillance 2024 (Provisional); 2023 report Table 9
+United States,2022,ps_syphilis,both,59016,59016,True,CDC STI Surveillance 2024 (Provisional)
+United States,2024,congenital_syphilis,both,3941,3941,True,CDC STI Surveillance 2024 (Provisional)
+United States,2023,congenital_syphilis,both,3878,3878,True,CDC STI Surveillance 2024 (Provisional)
+United States,2024,total_syphilis,both,190242,190242,True,"CDC STI Surveillance 2024 (Provisional), all stages of syphilis"
+Alabama,2023,ps_syphilis,both,1460,1460,True,"CDC STI Surveillance 2023, Table 10"
+California,2023,ps_syphilis,both,6348,6348,True,"CDC STI Surveillance 2023, Table 10"
+District of Columbia,2023,ps_syphilis,both,271,271,True,"CDC STI Surveillance 2023, Table 10"
+South Dakota,2023,ps_syphilis,both,675,675,True,"CDC STI Surveillance 2023, Table 9"
+Georgia,2019,ps_syphilis,both,1750,1750,True,"CDC STI Surveillance 2023, Table 10"
+Alabama,2023,total_syphilis,both,3794,3794,True,"CDC STI Surveillance 2023, Table 3"
+California,2019,total_syphilis,both,28811,28811,True,"CDC STI Surveillance 2023, Table 3"
+Florida,2023,total_syphilis,both,18800,18799,False,"CDC STI Surveillance 2023, Table 3"
+Louisiana,2022,chlamydia,both,36200,36200,True,"CDC STI Surveillance 2022, State Ranking Table 2"
+Mississippi,2022,chlamydia,both,22968,22968,True,"CDC STI Surveillance 2022, State Ranking Table 2"
+Alaska,2022,chlamydia,both,5338,5338,True,"CDC STI Surveillance 2022, State Ranking Table 2"

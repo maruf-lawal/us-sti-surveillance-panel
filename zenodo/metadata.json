@@ -1,0 +1,18 @@
+{
+  "title": "U.S. State Syphilis and Chlamydia Surveillance Panel, 2000–2024",
+  "version": "1.0.0",
+  "resource_type": "dataset",
+  "creators": [
+    {"family_name": "Lawal", "given_name": "Maruf", "affiliation": "Independent Researcher", "orcid": "0000-0002-8879-0267"}
+  ],
+  "description_file": "zenodo/abstract.txt",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": ["syphilis", "chlamydia", "congenital syphilis", "sexually transmitted infections", "public health surveillance", "United States", "state-level data", "CDC AtlasPlus"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/maruf-lawal/us-sti-surveillance-panel", "relation": "isSupplementedBy", "resource_type": "software", "scheme": "url"},
+    {"identifier": "https://www.cdc.gov/nchhstp/about/atlasplus.html", "relation": "isDerivedFrom", "resource_type": "dataset", "scheme": "url"},
+    {"identifier": "https://www.census.gov/programs-surveys/popest.html", "relation": "isDerivedFrom", "resource_type": "dataset", "scheme": "url"}
+  ],
+  "files": ["us-sti-surveillance-panel-v1.0.0.zip"]
+}

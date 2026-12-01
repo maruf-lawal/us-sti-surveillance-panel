@@ -1,0 +1,31 @@
+{
+  "n_states": 51,
+  "n_rows_total": 262958,
+  "n_rows_state": 230163,
+  "last_state_year": 2023,
+  "first_state_year_late_syphilis": 2018,
+  "state_sum_vs_national_max_diff_pct": 0.0,
+  "age_sum_exact_pct": 100.0,
+  "unknown_sex_share_chlamydia_pct": 0.23,
+  "census_match_rate_pct": 100.0,
+  "cdc_vs_census_pop_median_diff_pct": -0.14,
+  "cdc_vs_census_pop_max_abs_diff_pct": 4.34,
+  "rate_diff_median_pct": 0.0,
+  "rate_diff_p95_abs_pct": 5.1,
+  "n_large_year_changes": 19,
+  "n_high_unknown_age_cells": 19,
+  "spot_checks_n": 22,
+  "spot_checks_matched": 21,
+  "nat_2024_chlamydia": 1515985,
+  "nat_2024_total_syphilis": 190242,
+  "nat_2024_congenital": 3941,
+  "nat_2024_congenital_rate": 109.6,
+  "nat_congenital_change_2023_2024_pct": 1.6,
+  "nat_ps_change_2023_2024_pct": -21.7,
+  "nat_congenital_change_2014_2024_pct": 753.0,
+  "nat_congenital_2014": 462,
+  "qa_failed_checks": 0,
+  "qa_warnings": [
+    "Florida 2023 total_syphilis: panel 18800.0 vs report 18799"
+  ]
+}

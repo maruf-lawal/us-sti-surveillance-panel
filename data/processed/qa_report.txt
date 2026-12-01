@@ -1,0 +1,140 @@
+QA REPORT - U.S. State Syphilis and Chlamydia Surveillance Panel
+============================================================
+
+1. Row counts
+  national  rows    4,517  geographies   1  years 2000-2024
+  state     rows  230,163  geographies  51  years 2000-2024
+  territory rows   28,278  geographies   7  years 2000-2024
+[PASS] 51 jurisdictions (50 states + DC) at state level - found 51
+
+2. State-level availability (both sexes, all ages), by year
+year                            2000  2001  2002  2003  2004  2005  2006  2007  2008  2009  2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023  2024
+indicator                                                                                                                                                                           
+chlamydia                       51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0   0.0
+congenital_syphilis             51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0   0.0
+early_non_ps_syphilis           51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0   0.0
+early_syphilis                  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0   NaN
+ps_syphilis                     51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0  51.0   0.0
+total_syphilis                   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0  51.0  51.0  51.0  51.0  51.0  51.0   NaN
+unknown_duration_late_syphilis   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0  51.0  51.0  51.0  51.0  51.0  51.0   0.0
+  note: unknown-duration/late syphilis (and so total syphilis) is available by state only from 2018
+[PASS] State data complete for 2000-2023 for chlamydia and P&S syphilis
+[PASS] State data for 2024 not yet released by CDC (expected) - no state-level 2024 data in AtlasPlus at download; national 2024 provisional only
+
+3. Sum of 50 states + DC vs national total (both sexes, all ages)
+  compared 132 indicator-years; largest difference 0.000%
+  none above 0.5%
+[PASS] States sum to national within 0.5% (territories excluded from national) - max 0.000%
+
+4. Internal consistency
+  age groups (incl. unknown) sum exactly to all-ages total in 100.0% of 7,344 cells
+  largest shortfall: 0 cases (suppressed cells explain gaps)
+[PASS] Age groups sum to total in at least 95% of cells
+[PASS] Male + female never exceeds both-sexes total - min unknown-sex cases 0
+  cases with unknown sex (chlamydia, all state-years): 0.23%
+[PASS] No negative case counts
+[PASS] No duplicate rows
+
+5. Census population join
+[PASS] Census population found for every state x year x sex x age row - match rate 100.00%
+  CDC vs Census total-population difference, state-years: median -0.14%, 5th-95th pct -1.45% to 0.86%, max |diff| 4.34%
+  by period (median, max |diff|):
+                median  <lambda_0>
+year                              
+(1999, 2009] -0.073822    4.338848
+(2009, 2019] -0.213817    4.073557
+(2019, 2024] -0.148365    2.770218
+[PASS] CDC and Census state totals agree within 5% in every state-year - max 4.34%
+  Census-based vs CDC rate (cells with >=20 cases): median diff 0.00%, 95th pct |diff| 5.10%
+
+6. Range checks (state, both sexes, all ages, Census-based rate per 100k)
+  chlamydia       min     86.3 (Vermont 2000)  max   1357.0 (District of Columbia 2019)
+  ps_syphilis     min      0.0 (Alaska 2000)  max     84.4 (South Dakota 2022)
+  early_syphilis  min      0.0 (Alaska 2001)  max    164.7 (South Dakota 2022)
+  total_syphilis  min      0.8 (Vermont 2022)  max    229.4 (South Dakota 2023)
+[PASS] All Census-based rates below 5,000 per 100k for all-ages totals
+
+6b. Year-over-year changes of 40% or more (state totals with at least 1,000 cases in both years)
+           geography      indicator  year    prev   cases  change_pct
+          New Jersey      chlamydia  2001 10814.0 16312.0        50.8
+      South Carolina      chlamydia  2001  9950.0 15329.0        54.1
+            New York      chlamydia  2001 31448.0 46265.0        47.1
+            Nebraska      chlamydia  2002  3206.0  4779.0        49.1
+         Mississippi      chlamydia  2004 12193.0 18863.0        54.7
+District of Columbia      chlamydia  2007  3368.0  6029.0        79.0
+            Arkansas      chlamydia  2008  9954.0 14136.0        42.0
+             Georgia early_syphilis  2012  1114.0  1576.0        41.5
+District of Columbia      chlamydia  2015  5293.0  7894.0        49.1
+      North Carolina early_syphilis  2015  1201.0  1949.0        62.3
+       West Virginia      chlamydia  2019  3599.0  5609.0        55.8
+                Ohio early_syphilis  2021  1639.0  2657.0        62.1
+                Ohio    ps_syphilis  2021  1084.0  1783.0        64.5
+            Missouri early_syphilis  2021  1385.0  2103.0        51.8
+      North Carolina    ps_syphilis  2021  1322.0  1870.0        41.5
+               Texas    ps_syphilis  2021  2708.0  3865.0        42.7
+          Washington early_syphilis  2021  1453.0  2372.0        63.2
+             Alabama early_syphilis  2021  1008.0  1437.0        42.6
+             Alabama early_syphilis  2022  1437.0  2071.0        44.1
+  These are not errors in the panel (values match AtlasPlus) but may reflect reporting or
+  surveillance-system changes rather than real changes in infections.
+
+6c. Share of cases with unknown age above 10% (state totals, both sexes)
+   geography   indicator  year  all_ages  unknown  unknown_pct
+     Alabama   chlamydia  2016   26901.0   3512.0         13.1
+     Alabama   chlamydia  2021   31507.0   3941.0         12.5
+     Alabama   chlamydia  2023   33261.0   5353.0         16.1
+    Colorado   chlamydia  2000   12000.0   3074.0         25.6
+       Maine   chlamydia  2018    4345.0    868.0         20.0
+       Maine   chlamydia  2019    3989.0   2343.0         58.7
+       Maine   chlamydia  2020    3466.0   1935.0         55.8
+       Maine   chlamydia  2021    3372.0   2116.0         62.8
+       Maine   chlamydia  2022    3128.0   2117.0         67.7
+       Maine   chlamydia  2023    3034.0   1849.0         60.9
+    Maryland   chlamydia  2023   35836.0  21148.0         59.0
+    Nebraska   chlamydia  2000    3791.0    432.0         11.4
+    Nebraska   chlamydia  2001    3206.0    390.0         12.2
+    Nebraska   chlamydia  2002    4779.0    608.0         12.7
+      Nevada   chlamydia  2021   16348.0   3309.0         20.2
+      Nevada ps_syphilis  2021     939.0    181.0         19.3
+  New Jersey   chlamydia  2012   27271.0   3022.0         11.1
+Rhode Island   chlamydia  2021    5199.0    595.0         11.4
+   Tennessee   chlamydia  2023   36872.0   6311.0         17.1
+  Age-specific counts in these cells undercount every age group.
+
+7. Named spot checks against CDC published tables
+[PASS] United States 2024 chlamydia both: panel 1,515,985 = published 1,515,985
+[PASS] United States 2024 chlamydia male: panel 564,489 = published 564,489
+[PASS] United States 2024 chlamydia female: panel 943,890 = published 943,890
+[PASS] United States 2020 chlamydia both: panel 1,579,885 = published 1,579,885
+[PASS] United States 2024 ps_syphilis both: panel 41,496 = published 41,496
+[PASS] United States 2024 ps_syphilis male: panel 29,575 = published 29,575
+[PASS] United States 2023 ps_syphilis both: panel 53,007 = published 53,007
+[PASS] United States 2022 ps_syphilis both: panel 59,016 = published 59,016
+[PASS] United States 2024 congenital_syphilis both: panel 3,941 = published 3,941
+[PASS] United States 2023 congenital_syphilis both: panel 3,878 = published 3,878
+[PASS] United States 2024 total_syphilis both: panel 190,242 = published 190,242
+[PASS] Alabama 2023 ps_syphilis both: panel 1,460 = published 1,460
+[PASS] California 2023 ps_syphilis both: panel 6,348 = published 6,348
+[PASS] District of Columbia 2023 ps_syphilis both: panel 271 = published 271
+[PASS] South Dakota 2023 ps_syphilis both: panel 675 = published 675
+[PASS] Georgia 2019 ps_syphilis both: panel 1,750 = published 1,750
+[PASS] Alabama 2023 total_syphilis both: panel 3,794 = published 3,794
+[PASS] California 2019 total_syphilis both: panel 28,811 = published 28,811
+[WARN] Florida 2023 total_syphilis both: panel 18800.0 vs published 18,799 (CDC STI Surveillance 2023, Table 3). AtlasPlus is refreshed after each annual report, so small late corrections are expected; value as served by AtlasPlus at download.
+[PASS] Louisiana 2022 chlamydia both: panel 36,200 = published 36,200
+[PASS] Mississippi 2022 chlamydia both: panel 22,968 = published 22,968
+[PASS] Alaska 2022 chlamydia both: panel 5,338 = published 5,338
+
+8. Headline national figures (for documents)
+  nat_2024_chlamydia: 1515985
+  nat_2024_total_syphilis: 190242
+  nat_2024_congenital: 3941
+  nat_2024_congenital_rate: 109.6
+  nat_congenital_change_2023_2024_pct: 1.6
+  nat_ps_change_2023_2024_pct: -21.7
+  nat_congenital_change_2014_2024_pct: 753.0
+  nat_congenital_2014: 462
+
+============================================================
+RESULT: 0 failed check(s)
+WARNINGS: 1: Florida 2023 total_syphilis: panel 18800.0 vs report 18799
