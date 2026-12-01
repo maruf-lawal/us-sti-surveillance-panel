@@ -3,6 +3,8 @@ message: "If you use this dataset, please cite it as below."
 type: dataset
 title: "U.S. State Syphilis and Chlamydia Surveillance Panel, 2000–2024"
 version: "1.0.0"
+doi: "10.5281/zenodo.24721064"
+date-released: "2026-12-01"
 authors:
   - family-names: "Lawal"
     given-names: "Maruf"

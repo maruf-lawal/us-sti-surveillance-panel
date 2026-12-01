@@ -1,6 +1,7 @@
 {
   "title": "U.S. State Syphilis and Chlamydia Surveillance Panel, 2000–2024",
   "version": "1.0.0",
+  "doi": "10.5281/zenodo.24721064",
   "resource_type": "dataset",
   "creators": [
     {"family_name": "Lawal", "given_name": "Maruf", "affiliation": "Independent Researcher", "orcid": "0000-0002-8879-0267"}
