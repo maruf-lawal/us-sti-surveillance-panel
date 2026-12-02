@@ -203,6 +203,210 @@ combination,ps_syphilis,Washington,42,25.658,24.328,-24.328,78.571,100.0,140.073
 combination,ps_syphilis,West Virginia,42,58.706,48.175,-23.159,26.19,100.0,21.787,1.279
 combination,ps_syphilis,Wisconsin,42,37.443,36.784,-28.122,47.619,100.0,73.323,1.107
 combination,ps_syphilis,Wyoming,42,49.722,49.25,-22.095,33.333,88.095,3.451,0.979
+damped,chlamydia,Alabama,42,9.2,7.834,-0.992,42.857,100.0,1738.632,0.989
+damped,chlamydia,Alaska,42,9.098,6.856,5.081,52.381,95.238,378.603,0.957
+damped,chlamydia,Arizona,42,7.346,4.926,-3.174,64.286,97.619,1857.034,1.244
+damped,chlamydia,Arkansas,42,8.285,4.315,2.786,54.762,100.0,1062.74,1.31
+damped,chlamydia,California,42,11.394,6.624,0.763,54.762,85.714,15504.004,1.25
+damped,chlamydia,Colorado,42,8.169,6.7,0.511,47.619,97.619,1356.218,1.028
+damped,chlamydia,Connecticut,42,11.766,6.743,2.997,47.619,88.095,1229.709,0.98
+damped,chlamydia,Delaware,42,12.88,10.94,0.032,30.952,90.476,429.558,1.106
+damped,chlamydia,District of Columbia,42,21.505,13.541,-0.727,26.19,69.048,1102.939,1.123
+damped,chlamydia,Florida,42,8.091,5.927,-1.075,57.143,95.238,5203.648,1.567
+damped,chlamydia,Georgia,42,8.086,6.833,-5.555,47.619,100.0,2875.609,1.059
+damped,chlamydia,Hawaii,42,9.119,5.16,-1.153,61.905,92.857,416.782,0.805
+damped,chlamydia,Idaho,42,8.618,6.385,6.285,47.619,100.0,365.393,1.374
+damped,chlamydia,Illinois,42,6.4,5.264,-1.666,71.429,97.619,3153.997,0.88
+damped,chlamydia,Indiana,42,8.296,6.945,1.64,47.619,100.0,1638.875,1.096
+damped,chlamydia,Iowa,42,7.436,6.605,-0.772,57.143,100.0,648.518,1.186
+damped,chlamydia,Kansas,42,8.982,8.099,4.227,45.238,100.0,774.035,1.324
+damped,chlamydia,Kentucky,42,10.258,8.71,5.515,38.095,97.619,1286.074,1.185
+damped,chlamydia,Louisiana,42,11.044,7.994,-2.706,50.0,97.619,2236.44,1.224
+damped,chlamydia,Maine,42,11.219,8.69,1.237,50.0,92.857,272.558,0.893
+damped,chlamydia,Maryland,42,9.163,8.226,5.13,28.571,100.0,1926.569,1.01
+damped,chlamydia,Massachusetts,42,13.334,8.42,0.574,45.238,85.714,2476.75,1.409
+damped,chlamydia,Michigan,42,7.425,7.045,3.51,47.619,100.0,2253.576,0.665
+damped,chlamydia,Minnesota,42,5.521,2.674,0.073,73.81,100.0,1002.256,1.171
+damped,chlamydia,Mississippi,42,12.889,11.155,4.324,30.952,95.238,1734.446,0.852
+damped,chlamydia,Missouri,42,5.969,3.899,-1.173,69.048,100.0,1399.311,0.985
+damped,chlamydia,Montana,42,8.914,7.075,-3.0,50.0,100.0,223.891,0.916
+damped,chlamydia,Nebraska,42,6.672,4.298,-2.069,66.667,97.619,357.478,1.059
+damped,chlamydia,Nevada,42,10.789,8.931,-3.6,45.238,95.238,974.796,1.186
+damped,chlamydia,New Hampshire,42,15.81,11.931,3.854,21.429,80.952,341.892,1.006
+damped,chlamydia,New Jersey,42,7.083,6.066,-3.457,66.667,97.619,1537.178,1.07
+damped,chlamydia,New Mexico,42,10.366,9.338,-6.631,40.476,97.619,716.471,0.882
+damped,chlamydia,New York,42,9.128,5.591,-1.526,54.762,92.857,6825.387,0.993
+damped,chlamydia,North Carolina,42,12.57,11.522,2.724,38.095,90.476,5031.348,1.236
+damped,chlamydia,North Dakota,42,8.631,7.74,-1.666,45.238,100.0,168.252,0.965
+damped,chlamydia,Ohio,42,6.159,5.052,-1.559,73.81,100.0,2531.588,0.855
+damped,chlamydia,Oklahoma,42,10.021,7.987,-2.559,45.238,100.0,1252.39,1.105
+damped,chlamydia,Oregon,42,9.321,5.559,-1.403,69.048,85.714,1099.05,1.149
+damped,chlamydia,Pennsylvania,42,7.894,4.237,0.033,59.524,97.619,3160.911,1.024
+damped,chlamydia,Rhode Island,42,9.717,10.023,-5.934,45.238,97.619,270.681,1.136
+damped,chlamydia,South Carolina,42,7.292,5.643,0.782,50.0,100.0,1489.926,0.921
+damped,chlamydia,South Dakota,42,8.919,7.857,-1.911,50.0,95.238,237.208,1.292
+damped,chlamydia,Tennessee,42,8.486,8.12,3.936,35.714,100.0,1980.912,1.143
+damped,chlamydia,Texas,42,8.968,6.592,1.844,47.619,97.619,8648.882,1.326
+damped,chlamydia,Utah,42,6.218,5.222,-4.425,71.429,100.0,352.6,1.253
+damped,chlamydia,Vermont,42,23.576,16.561,-2.784,19.048,73.81,237.358,0.983
+damped,chlamydia,Virginia,42,8.428,8.279,-1.292,47.619,100.0,2099.048,0.934
+damped,chlamydia,Washington,42,10.139,4.946,-1.689,69.048,92.857,2150.083,1.181
+damped,chlamydia,West Virginia,42,19.2,18.306,1.831,19.048,76.19,616.563,1.193
+damped,chlamydia,Wisconsin,42,8.483,8.958,1.835,50.0,100.0,1421.597,1.05
+damped,chlamydia,Wyoming,42,15.004,12.691,10.053,33.333,83.333,223.195,1.464
+damped,congenital_syphilis,Alabama,42,84.723,53.867,-24.018,28.571,100.0,5.357,1.249
+damped,congenital_syphilis,Alaska,42,88.397,93.6,-93.6,40.476,90.476,1.632,1.192
+damped,congenital_syphilis,Arizona,42,39.989,31.544,-2.318,42.857,100.0,23.393,1.245
+damped,congenital_syphilis,Arkansas,42,46.915,35.989,-1.947,38.095,97.619,6.686,1.065
+damped,congenital_syphilis,California,42,31.387,19.376,-7.013,54.762,100.0,61.372,1.043
+damped,congenital_syphilis,Colorado,42,42.345,29.418,-27.148,76.19,95.238,2.766,0.856
+damped,congenital_syphilis,Connecticut,42,77.492,71.036,-68.5,33.333,95.238,1.173,1.075
+damped,congenital_syphilis,Delaware,42,63.65,76.75,-75.6,23.81,100.0,0.755,1.113
+damped,congenital_syphilis,District of Columbia,42,63.0,72.0,-69.6,35.714,97.619,1.283,1.075
+damped,congenital_syphilis,Florida,42,24.829,20.335,-13.532,61.905,100.0,22.089,1.084
+damped,congenital_syphilis,Georgia,42,30.998,27.976,-25.339,59.524,100.0,9.39,1.047
+damped,congenital_syphilis,Hawaii,42,72.399,84.81,-79.7,35.714,100.0,3.064,1.277
+damped,congenital_syphilis,Idaho,42,77.367,77.0,-77.0,23.81,95.238,0.742,0.975
+damped,congenital_syphilis,Illinois,42,33.537,29.919,-26.189,64.286,100.0,8.207,1.079
+damped,congenital_syphilis,Indiana,42,187.963,74.816,-50.276,28.571,76.19,5.144,1.126
+damped,congenital_syphilis,Iowa,42,90.722,84.0,-83.091,50.0,97.619,1.269,0.903
+damped,congenital_syphilis,Kansas,42,71.789,93.611,-77.5,47.619,88.095,2.306,1.435
+damped,congenital_syphilis,Kentucky,42,58.998,54.333,-47.333,38.095,100.0,2.855,0.92
+damped,congenital_syphilis,Louisiana,42,34.837,28.125,-5.761,50.0,97.619,14.683,1.284
+damped,congenital_syphilis,Maine,42,98.667,100.0,-100.0,85.714,100.0,0.274,1.051
+damped,congenital_syphilis,Maryland,42,36.439,29.939,-9.206,54.762,100.0,6.434,1.238
+damped,congenital_syphilis,Massachusetts,42,65.526,67.333,-39.25,30.952,76.19,2.379,1.1
+damped,congenital_syphilis,Michigan,42,40.523,40.256,-30.667,40.476,100.0,4.554,1.078
+damped,congenital_syphilis,Minnesota,42,74.301,75.821,-64.571,23.81,85.714,4.415,1.391
+damped,congenital_syphilis,Mississippi,42,77.986,65.333,-61.0,28.571,71.429,10.765,0.998
+damped,congenital_syphilis,Missouri,42,64.653,56.053,-46.03,28.571,100.0,6.053,0.851
+damped,congenital_syphilis,Montana,42,81.772,92.367,-92.367,59.524,97.619,1.618,1.126
+damped,congenital_syphilis,Nebraska,42,82.597,88.429,-88.429,38.095,90.476,1.591,1.198
+damped,congenital_syphilis,Nevada,42,99.701,49.938,-20.322,35.714,95.238,7.514,1.245
+damped,congenital_syphilis,New Hampshire,42,87.233,100.0,-100.0,52.381,95.238,0.579,1.156
+damped,congenital_syphilis,New Jersey,42,78.354,48.51,-30.929,35.714,83.333,6.289,1.039
+damped,congenital_syphilis,New Mexico,42,61.232,66.012,-51.75,38.095,85.714,6.76,0.989
+damped,congenital_syphilis,New York,42,37.76,35.409,-32.417,50.0,100.0,5.702,1.064
+damped,congenital_syphilis,North Carolina,42,67.781,51.02,-31.237,45.238,100.0,5.848,1.074
+damped,congenital_syphilis,North Dakota,42,72.833,94.0,-94.0,78.571,100.0,0.378,0.88
+damped,congenital_syphilis,Ohio,42,35.888,33.861,-11.849,57.143,97.619,7.588,1.082
+damped,congenital_syphilis,Oklahoma,42,60.852,64.455,-42.845,33.333,85.714,10.89,1.06
+damped,congenital_syphilis,Oregon,42,47.925,46.733,-26.167,57.143,95.238,3.633,1.224
+damped,congenital_syphilis,Pennsylvania,42,55.46,40.7,-24.2,50.0,97.619,3.378,1.091
+damped,congenital_syphilis,Rhode Island,42,102.583,96.0,-95.5,64.286,97.619,0.547,1.25
+damped,congenital_syphilis,South Carolina,42,53.116,63.333,-63.333,47.619,88.095,3.137,1.085
+damped,congenital_syphilis,South Dakota,42,75.482,85.0,-80.537,50.0,95.238,4.39,0.997
+damped,congenital_syphilis,Tennessee,42,117.05,56.933,-35.497,30.952,90.476,6.259,1.036
+damped,congenital_syphilis,Texas,42,38.131,34.032,4.567,40.476,97.619,106.798,1.328
+damped,congenital_syphilis,Utah,42,86.216,87.312,-85.75,54.762,100.0,1.139,0.949
+damped,congenital_syphilis,Vermont,42,100.0,100.0,-100.0,90.476,100.0,0.138,0.92
+damped,congenital_syphilis,Virginia,42,49.441,39.0,-34.636,47.619,97.619,2.312,1.034
+damped,congenital_syphilis,Washington,42,58.742,64.167,-64.167,19.048,100.0,5.275,0.889
+damped,congenital_syphilis,West Virginia,42,75.317,83.694,-69.222,35.714,100.0,2.285,1.448
+damped,congenital_syphilis,Wisconsin,42,71.199,85.812,-85.812,28.571,95.238,2.527,1.09
+damped,congenital_syphilis,Wyoming,42,98.25,98.5,-98.5,85.714,100.0,0.188,0.96
+damped,early_syphilis,Alabama,42,48.901,29.371,-10.367,38.095,100.0,260.113,1.344
+damped,early_syphilis,Alaska,42,66.535,71.814,-30.74,21.429,76.19,55.595,1.322
+damped,early_syphilis,Arizona,42,27.292,23.885,-8.3,50.0,100.0,328.29,1.508
+damped,early_syphilis,Arkansas,42,31.149,24.899,-1.661,50.0,100.0,167.478,1.4
+damped,early_syphilis,California,42,17.888,17.91,-7.11,71.429,100.0,2102.044,1.323
+damped,early_syphilis,Colorado,42,25.207,24.737,-24.737,83.333,100.0,90.442,1.182
+damped,early_syphilis,Connecticut,42,30.423,23.193,-22.474,54.762,100.0,65.327,1.084
+damped,early_syphilis,Delaware,42,34.524,32.498,-21.926,54.762,100.0,24.675,1.106
+damped,early_syphilis,District of Columbia,42,28.978,19.805,-3.559,54.762,100.0,104.14,1.059
+damped,early_syphilis,Florida,42,12.727,11.499,-10.056,88.095,100.0,859.557,1.44
+damped,early_syphilis,Georgia,42,18.315,14.217,-11.195,78.571,100.0,380.79,1.028
+damped,early_syphilis,Hawaii,42,56.089,43.084,-14.042,38.095,92.857,46.117,1.359
+damped,early_syphilis,Idaho,42,42.812,41.419,-22.998,38.095,90.476,20.453,1.102
+damped,early_syphilis,Illinois,42,16.102,10.592,-5.752,69.048,100.0,361.933,1.222
+damped,early_syphilis,Indiana,42,20.439,17.011,-12.187,71.429,100.0,108.264,1.186
+damped,early_syphilis,Iowa,42,43.365,32.987,-12.268,33.333,90.476,67.573,1.422
+damped,early_syphilis,Kansas,42,31.082,26.661,-7.54,52.381,100.0,62.589,1.372
+damped,early_syphilis,Kentucky,42,18.92,16.042,-14.425,88.095,100.0,78.907,1.213
+damped,early_syphilis,Louisiana,42,36.898,27.931,0.71,40.476,100.0,351.021,1.315
+damped,early_syphilis,Maine,42,36.095,41.197,-14.984,47.619,100.0,16.282,0.926
+damped,early_syphilis,Maryland,42,18.325,17.645,-12.919,83.333,100.0,205.762,1.12
+damped,early_syphilis,Massachusetts,42,13.562,13.058,-10.469,85.714,100.0,142.452,1.24
+damped,early_syphilis,Michigan,42,19.508,18.828,-5.916,71.429,100.0,151.983,1.434
+damped,early_syphilis,Minnesota,42,25.179,25.669,-24.169,61.905,100.0,87.034,1.192
+damped,early_syphilis,Mississippi,42,45.604,38.268,-3.804,35.714,100.0,323.787,1.266
+damped,early_syphilis,Missouri,42,27.382,21.643,-8.867,52.381,100.0,197.544,1.357
+damped,early_syphilis,Montana,42,75.249,63.452,-25.396,23.81,95.238,32.388,0.857
+damped,early_syphilis,Nebraska,42,36.835,33.448,-13.483,47.619,92.857,25.836,1.147
+damped,early_syphilis,Nevada,42,20.594,13.287,-2.575,66.667,100.0,183.564,1.446
+damped,early_syphilis,New Hampshire,42,39.122,22.679,14.982,45.238,97.619,24.065,1.994
+damped,early_syphilis,New Jersey,42,13.366,9.019,-3.442,92.857,100.0,202.371,1.272
+damped,early_syphilis,New Mexico,42,23.939,24.851,-23.993,71.429,100.0,64.356,1.139
+damped,early_syphilis,New York,42,15.709,12.812,-2.86,85.714,100.0,909.338,1.228
+damped,early_syphilis,North Carolina,42,27.404,24.865,-13.093,52.381,100.0,342.708,1.143
+damped,early_syphilis,North Dakota,42,46.671,41.926,-6.579,26.19,88.095,13.509,1.48
+damped,early_syphilis,Ohio,42,23.492,19.424,-13.172,66.667,100.0,259.005,1.217
+damped,early_syphilis,Oklahoma,42,23.461,22.096,-19.268,71.429,100.0,121.683,1.169
+damped,early_syphilis,Oregon,42,30.48,29.429,-11.299,54.762,97.619,134.745,1.264
+damped,early_syphilis,Pennsylvania,42,12.135,12.154,-4.704,78.571,100.0,296.536,1.521
+damped,early_syphilis,Rhode Island,42,26.657,22.715,-19.352,64.286,100.0,25.025,0.931
+damped,early_syphilis,South Carolina,42,14.85,13.062,-12.102,92.857,100.0,139.857,1.329
+damped,early_syphilis,South Dakota,42,68.058,75.56,-75.1,19.048,52.381,194.248,1.182
+damped,early_syphilis,Tennessee,42,20.809,16.551,-5.677,69.048,100.0,173.448,1.216
+damped,early_syphilis,Texas,42,21.035,20.484,-10.685,69.048,100.0,1061.539,1.406
+damped,early_syphilis,Utah,42,40.846,28.165,-4.714,57.143,97.619,48.724,1.334
+damped,early_syphilis,Vermont,42,109.015,59.517,10.667,21.429,83.333,8.925,1.136
+damped,early_syphilis,Virginia,42,16.796,14.287,0.42,71.429,100.0,183.223,1.373
+damped,early_syphilis,Washington,42,24.769,22.878,-15.291,66.667,100.0,211.975,1.28
+damped,early_syphilis,West Virginia,42,104.795,42.916,-22.964,33.333,80.952,29.947,1.199
+damped,early_syphilis,Wisconsin,42,35.549,34.025,-17.078,50.0,97.619,119.099,1.318
+damped,early_syphilis,Wyoming,42,55.246,61.0,-48.167,21.429,88.095,6.067,1.292
+damped,ps_syphilis,Alabama,42,54.081,35.258,-6.394,50.0,100.0,143.404,1.331
+damped,ps_syphilis,Alaska,42,105.427,81.303,-43.723,14.286,61.905,49.931,2.021
+damped,ps_syphilis,Arizona,42,28.539,20.323,-12.616,66.667,100.0,184.801,1.322
+damped,ps_syphilis,Arkansas,42,40.735,31.348,-6.459,57.143,100.0,107.41,1.226
+damped,ps_syphilis,California,42,17.243,15.456,-5.004,80.952,100.0,1013.385,1.176
+damped,ps_syphilis,Colorado,42,26.772,30.223,-30.223,69.048,100.0,63.37,1.285
+damped,ps_syphilis,Connecticut,42,39.931,36.233,-10.668,47.619,100.0,40.477,1.207
+damped,ps_syphilis,Delaware,42,48.588,43.986,-34.962,38.095,97.619,20.29,1.109
+damped,ps_syphilis,District of Columbia,42,38.326,34.049,10.375,38.095,100.0,62.723,1.343
+damped,ps_syphilis,Florida,42,11.331,10.493,-10.109,92.857,100.0,376.89,1.298
+damped,ps_syphilis,Georgia,42,15.834,9.399,-3.65,88.095,100.0,238.622,1.229
+damped,ps_syphilis,Hawaii,42,52.798,37.648,-9.921,35.714,97.619,29.617,1.186
+damped,ps_syphilis,Idaho,42,44.422,42.97,-26.023,35.714,88.095,12.856,1.004
+damped,ps_syphilis,Illinois,42,19.864,11.435,1.539,78.571,100.0,224.38,1.31
+damped,ps_syphilis,Indiana,42,23.486,18.37,-3.609,66.667,100.0,73.595,1.265
+damped,ps_syphilis,Iowa,42,39.338,29.393,-9.426,40.476,95.238,35.562,1.175
+damped,ps_syphilis,Kansas,42,32.773,26.259,-10.499,54.762,100.0,28.752,1.181
+damped,ps_syphilis,Kentucky,42,21.255,18.136,-12.051,78.571,100.0,46.861,1.24
+damped,ps_syphilis,Louisiana,42,36.582,29.56,-0.41,50.0,100.0,182.256,1.303
+damped,ps_syphilis,Maine,42,55.741,43.227,23.253,23.81,97.619,15.393,1.255
+damped,ps_syphilis,Maryland,42,15.869,13.458,-10.651,88.095,100.0,96.738,1.059
+damped,ps_syphilis,Massachusetts,42,12.158,10.328,-5.103,92.857,100.0,74.592,1.226
+damped,ps_syphilis,Michigan,42,23.214,15.642,-5.246,73.81,100.0,106.153,1.356
+damped,ps_syphilis,Minnesota,42,25.572,25.667,-23.886,80.952,100.0,48.006,1.036
+damped,ps_syphilis,Mississippi,42,46.642,33.573,-17.012,45.238,95.238,91.874,1.216
+damped,ps_syphilis,Missouri,42,33.969,26.484,-15.82,50.0,100.0,127.736,1.31
+damped,ps_syphilis,Montana,42,82.663,62.454,-31.764,28.571,92.857,24.175,0.844
+damped,ps_syphilis,Nebraska,42,41.865,35.458,-21.922,42.857,95.238,19.073,1.044
+damped,ps_syphilis,Nevada,42,27.513,18.278,-1.304,57.143,100.0,122.891,1.535
+damped,ps_syphilis,New Hampshire,42,22.164,20.064,-7.435,71.429,100.0,8.233,1.045
+damped,ps_syphilis,New Jersey,42,16.68,12.732,-7.184,85.714,100.0,88.147,1.257
+damped,ps_syphilis,New Mexico,42,26.0,27.246,-25.809,59.524,100.0,53.202,1.101
+damped,ps_syphilis,New York,42,16.377,13.373,-6.335,83.333,100.0,393.942,1.236
+damped,ps_syphilis,North Carolina,42,26.625,24.626,-13.342,66.667,100.0,204.425,1.05
+damped,ps_syphilis,North Dakota,42,76.592,56.909,-31.469,23.81,88.095,18.594,2.47
+damped,ps_syphilis,Ohio,42,25.283,20.319,-6.95,61.905,100.0,195.351,1.188
+damped,ps_syphilis,Oklahoma,42,28.961,29.386,-18.738,54.762,100.0,100.572,1.199
+damped,ps_syphilis,Oregon,42,29.29,19.839,-14.926,61.905,100.0,89.998,1.165
+damped,ps_syphilis,Pennsylvania,42,12.579,11.527,-10.213,92.857,100.0,111.744,1.182
+damped,ps_syphilis,Rhode Island,42,29.05,23.376,-20.432,64.286,100.0,17.662,0.895
+damped,ps_syphilis,South Carolina,42,20.947,19.319,-14.479,92.857,100.0,66.734,1.225
+damped,ps_syphilis,South Dakota,42,61.155,70.577,-56.29,23.81,57.143,91.988,1.117
+damped,ps_syphilis,Tennessee,42,26.158,13.672,-9.166,69.048,100.0,100.987,1.201
+damped,ps_syphilis,Texas,42,23.302,19.454,-10.904,71.429,100.0,409.398,1.253
+damped,ps_syphilis,Utah,42,48.936,33.401,-23.387,47.619,97.619,25.232,1.079
+damped,ps_syphilis,Vermont,42,114.203,63.281,28.722,16.667,76.19,5.389,1.094
+damped,ps_syphilis,Virginia,42,20.684,17.934,-4.455,76.19,100.0,92.215,1.323
+damped,ps_syphilis,Washington,42,27.11,25.463,-17.367,73.81,100.0,136.667,1.184
+damped,ps_syphilis,West Virginia,42,46.828,41.041,-18.4,33.333,95.238,18.675,1.096
+damped,ps_syphilis,Wisconsin,42,41.171,38.734,-16.522,35.714,95.238,88.994,1.343
+damped,ps_syphilis,Wyoming,42,54.461,69.0,-55.364,23.81,90.476,3.767,1.069
 linear5,chlamydia,Alabama,42,11.124,9.056,3.093,33.333,95.238,2023.858,1.151
 linear5,chlamydia,Alaska,42,7.89,5.631,0.681,64.286,97.619,305.044,0.771
 linear5,chlamydia,Arizona,42,7.864,4.167,0.14,64.286,97.619,1977.847,1.325

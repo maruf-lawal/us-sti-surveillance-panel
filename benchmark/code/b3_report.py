@@ -19,8 +19,8 @@ FIG = BENCH / "figures"
 FIG.mkdir(exist_ok=True)
 NAMES = {"chlamydia": "Chlamydia", "ps_syphilis": "P&S syphilis", "early_syphilis": "Early syphilis",
          "congenital_syphilis": "Congenital syphilis"}
-METHODS = ["persistence", "mean5", "linear5", "loglinear5", "combination"]
-COLORS = dict(zip(METHODS, ["#404040", "#7f7f7f", "#1f4e79", "#c55a11", "#548235"]))
+METHODS = ["persistence", "mean5", "linear5", "loglinear5", "combination", "damped"]
+COLORS = dict(zip(METHODS, ["#404040", "#7f7f7f", "#1f4e79", "#c55a11", "#548235", "#7030a0"]))
 SRC = f"Data: U.S. State Syphilis and Chlamydia Surveillance Panel v1.0.0 (doi:{PANEL_DOI}), 50 states and DC."
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 200})
 
@@ -30,12 +30,12 @@ pp = pd.read_csv(R / "summary_by_period.csv")
 
 # Figure 1: relative WIS by method, infection and period (all horizons)
 fig, axes = plt.subplots(1, 3, figsize=(12, 4.2), sharey=True)
-w = 0.16
+w = 0.135
 for ax, per in zip(axes, PERIODS):
     d = ip[ip.period == per]
     for j, m in enumerate(METHODS):
         v = [d[(d.method == m) & (d.indicator == i)].relative_wis.iloc[0] for i in INDICATORS]
-        ax.bar(np.arange(4) + (j - 2) * w, v, w, color=COLORS[m], label=m)
+        ax.bar(np.arange(4) + (j - 2.5) * w, v, w, color=COLORS[m], label=m)
     ax.axhline(1, color="0.3", lw=0.8, ls="--")
     ax.set_xticks(range(4), [NAMES[i] for i in INDICATORS], rotation=20, ha="right", fontsize=8)
     ax.set_title(f"Target years {per}")

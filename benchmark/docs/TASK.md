@@ -25,7 +25,7 @@ Methods that use other data sources (for example, testing volumes or population 
 
 For each forecast:
 
-- **Absolute percentage error** of the point forecast: |point − reported| / reported × 100. Not defined when 0 cases were reported (2,820 of the 42,840 scored forecasts, almost all congenital syphilis in small states); those forecasts still count in the interval scores.
+- **Absolute percentage error** of the point forecast: |point − reported| / reported × 100. Not defined when 0 cases were reported (3,384 of the 51,408 scored forecasts, almost all congenital syphilis in small states); those forecasts still count in the interval scores.
 - **Percentage error** (signed): (point − reported) / reported × 100. Negative means the forecast was below what was reported.
 - **Coverage**: whether the reported value lies inside the 50% range (0.25 to 0.75 quantiles) and the 95% range (0.025 to 0.975 quantiles).
 - **Weighted interval score (WIS)**: twice the average quantile (pinball) loss over the 23 quantiles. This is the score used by CDC-supported forecasting hubs. Lower is better; it rewards forecasts that are both accurate and appropriately uncertain.

@@ -1,6 +1,6 @@
 # Baseline methods
 
-All five methods use only the reported annual cases of the same state and infection, up to and including the origin year. They are standard reference forecasts, chosen because they are simple, transparent and widely used as yardsticks in forecasting.
+All six methods use only the reported annual cases of the same state and infection, up to and including the origin year. They are standard reference forecasts, chosen because they are simple, transparent and widely used as yardsticks in forecasting.
 
 ## Point forecasts
 
@@ -15,6 +15,12 @@ Let y(T−4), …, y(T) be the latest five years of reported cases at origin T, 
 | `combination` | The average of the four forecasts above |
 
 A forecast is made only when all five years of history are present.
+
+## Damped trend
+
+`damped` is Holt's linear method with a damped trend (exponential smoothing), applied to log(y + 1) using every year from 2000 up to the origin. Each year, the level is updated as a weighted average of the new value and the previous forecast, and the trend as a weighted average of the latest change in level and the previous trend multiplied by a damping factor φ below 1. The forecast h years ahead adds the trend multiplied by φ + φ² + … + φʰ, so the trend flattens over the horizon instead of continuing in a straight line, and it is converted back with exp(·) − 1. The two weights (level: 0.1 to 0.9 in steps of 0.1; trend: 0.05, 0.1, 0.2, 0.3, 0.4 or 0.5 times the level weight) and φ (0.80, 0.85, 0.90, 0.95 or 0.98) are chosen from this fixed grid to minimise the one-step-ahead squared errors over the years up to the origin. The starting level is the first year's value and the starting trend the change between the first two years. Its forecast ranges are built in the same way as for the other methods. It is not part of `combination`.
+
+The damped trend was added in the 2 December 2026 revision (see `CHANGELOG.md`), after the ranges of `linear5` were found to be very wide: in a few series with steep earlier declines, the straight line reached zero while hundreds of cases were reported, and those very large relative errors widened the pooled `linear5` ranges for every state.
 
 ## Forecast ranges (quantiles)
 
@@ -34,5 +40,6 @@ Pooling across states keeps the ranges stable but means each state's range has t
 - The five-year mean tests whether smoothing out year-to-year noise helps.
 - The two trend methods test whether recent direction carries forward, in absolute and in percentage terms.
 - The combination tests whether averaging simple forecasts helps, which it often does in other forecasting settings.
+- The damped trend tests whether recent direction helps if it is allowed to fade, a widely used and often hard-to-beat reference in forecasting.
 
 None of the methods adjusts for testing volume, policy changes, reporting changes or the COVID-19 pandemic. That is deliberate: they set a floor, not a ceiling.

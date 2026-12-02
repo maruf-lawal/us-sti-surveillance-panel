@@ -67,7 +67,7 @@ This downloads every input again, rebuilds the panel, reruns the checks and redr
 
 ## Forecast benchmark
 
-The `benchmark/` folder holds a separate, separately cited release built on this panel: an open benchmark for forecasts of reported syphilis and chlamydia cases in U.S. states, with scored forecasts from five standard reference methods and a script to score new forecasts (https://doi.org/10.5281/zenodo.24755670). See `benchmark/README.md`.
+The `benchmark/` folder holds a separate, separately cited release built on this panel: an open benchmark for forecasts of reported syphilis and chlamydia cases in U.S. states, with scored forecasts from six standard reference methods and a script to score new forecasts (https://doi.org/10.5281/zenodo.24755670). See `benchmark/README.md`.
 
 ## How to cite
 
