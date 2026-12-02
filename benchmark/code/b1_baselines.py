@@ -52,7 +52,8 @@ def point_forecasts(hist, h):
 ALPHAS = np.round(np.arange(0.1, 0.91, 0.1), 2)
 BETAS = np.array([0.05, 0.1, 0.2, 0.3, 0.4, 0.5])
 PHIS = np.array([0.80, 0.85, 0.90, 0.95, 0.98])
-GRID = np.array([(a, b * a, p) for a in ALPHAS for b in BETAS for p in PHIS])  # beta* = beta x alpha <= alpha
+# GRID holds (level weight, level weight x trend weight, phi); the trend update uses the trend weight itself
+GRID = np.array([(a, b * a, p) for a in ALPHAS for b in BETAS for p in PHIS])
 
 
 def damped_forecasts(y, horizons):
