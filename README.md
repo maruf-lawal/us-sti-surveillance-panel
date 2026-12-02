@@ -65,6 +65,10 @@ This downloads every input again, rebuilds the panel, reruns the checks and redr
 | `code/03_qa.py` | Run the quality checks |
 | `code/04_figures.py` | Draw the figures |
 
+## Forecast benchmark
+
+The `benchmark/` folder holds a separate, separately cited release built on this panel: an open benchmark for forecasts of reported syphilis and chlamydia cases in U.S. states, with scored forecasts from five standard reference methods and a script to score new forecasts. See `benchmark/README.md`.
+
 ## How to cite
 
 Please cite the archived release:

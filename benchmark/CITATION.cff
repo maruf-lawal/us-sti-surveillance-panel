@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it and the panel it is built on, as below."
+type: dataset
+title: "State STI Forecast Benchmark: baseline forecasts for U.S. state syphilis and chlamydia cases"
+version: "1.0.0"
+authors:
+  - family-names: "Lawal"
+    given-names: "Maruf"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0000-0002-8879-0267"
+    email: "maruflawal07@gmail.com"
+repository-code: "https://github.com/maruf-lawal/us-sti-surveillance-panel"
+license: CC-BY-4.0
+keywords:
+  - forecasting
+  - forecast evaluation
+  - weighted interval score
+  - syphilis
+  - chlamydia
+  - congenital syphilis
+  - public health surveillance
+  - United States
+references:
+  - type: dataset
+    title: "U.S. State Syphilis and Chlamydia Surveillance Panel, 2000–2024"
+    version: "1.0.0"
+    doi: "10.5281/zenodo.24721064"
+    authors:
+      - family-names: "Lawal"
+        given-names: "Maruf"
