@@ -1,5 +1,7 @@
 # State STI Forecast Benchmark: baseline forecasts for U.S. state syphilis and chlamydia cases
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24755670.svg)](https://doi.org/10.5281/zenodo.24755670)
+
 A fixed, open standard for judging forecasts of reported syphilis and chlamydia cases in U.S. states. It defines the forecasting task, the years and horizons that are scored and the scoring rules, and it publishes scored forecasts from five simple, standard methods. A new forecasting method is useful for this task only if it does better than these.
 
 **Author:** Maruf Lawal, Independent Researcher (ORCID [0000-0002-8879-0267](https://orcid.org/0000-0002-8879-0267)), maruflawal07@gmail.com
@@ -83,4 +85,10 @@ From the repository root, after `pip install -r requirements.txt`:
 
 ## Licence and citation
 
-Forecasts, results and figures: CC BY 4.0. Code: MIT. Please cite both the benchmark and the panel; see `CITATION.cff` in this folder.
+Forecasts, results and figures: CC BY 4.0. Code: MIT. Please cite both the benchmark and the panel:
+
+> Lawal, M. (2026). *State STI Forecast Benchmark: baseline forecasts for U.S. state syphilis and chlamydia cases* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24755670
+
+> Lawal, M. (2026). *U.S. State Syphilis and Chlamydia Surveillance Panel, 2000–2024* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24721064
+
+A machine-readable citation is in `CITATION.cff` in this folder.
