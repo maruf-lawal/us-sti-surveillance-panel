@@ -66,8 +66,8 @@ def mexp(a):
 def ols_extend(y, h):
     """Least-squares straight line through y[0..n-1] (at x = 0..n-1), evaluated at x = n-1+h.
 
-    Written out with the closed-form formula in plain Python arithmetic, so that the
-    result is the same on every computer (library fitting routines can differ in the
+    Written out with the closed-form formula in plain Python arithmetic, to reduce
+    numerical differences across computing environments (library fitting routines can differ in the
     last digit between installations)."""
     n = len(y)
     xbar = (n - 1) / 2
