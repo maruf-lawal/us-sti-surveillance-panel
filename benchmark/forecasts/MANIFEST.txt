@@ -1,0 +1,7 @@
+Archived baseline forecasts. Do not edit; a new benchmark version must make a new file.
+file: baseline_forecasts.csv
+sha256:d2bf5ce64b3a7bd11f1a1069f1e3341208b935c599d3c720f98b4e48e4578264
+generated: 2026-12-16
+forecasts: 65880; origins 2005-2023
+Forecasts with target years after the last year in the panel (2024 onward) were made before any
+state-level counts for those years were in the panel used here.
