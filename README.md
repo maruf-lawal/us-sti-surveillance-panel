@@ -70,7 +70,7 @@ pip install -r requirements.txt
 ./run_all.sh
 ```
 
-This rebuilds the panel from the archived raw files in `data/raw/`, reruns the checks and redraws the figures. With the listed versions it reproduces every file in `data/processed/` exactly. `./run_all.sh --download` downloads every input again first; AtlasPlus is revised after each annual report, so a fresh download may differ slightly from this release (compare fingerprints in `data/raw/PROVENANCE.txt`).
+This rebuilds the panel from the archived raw files in `data/raw/`, reruns the checks and redraws the figures. With the listed versions it reproduces every file in `data/processed/` exactly; with other versions the data files are the same and only the figure images may render differently. `./run_all.sh --download` downloads every input again first; AtlasPlus is revised after each annual report, so a fresh download may differ slightly from this release (compare fingerprints in `data/raw/PROVENANCE.txt`).
 
 | Script | Step |
 |---|---|
