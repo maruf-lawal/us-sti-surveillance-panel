@@ -100,7 +100,7 @@ Columns: **rel. WIS** = relative weighted interval score against persistence: fo
 
 | Method | Target years | Forecasts | Rel. WIS | MdAPE % | MdPE % | Cov. 50 % | Cov. 95 % |
 |---|---|---|---|---|---|---|---|
-| combination | 2010-2019 | 1530 | 1.093 | 49.9 | -29.5 | 46.2 | 93.9 |
+| combination | 2010-2019 | 1530 | 1.094 | 49.9 | -29.5 | 46.2 | 93.9 |
 | combination | 2020-2021 | 303 | 0.974 | 48.9 | -43.3 | 45.5 | 95.4 |
 | combination | 2022-2023 | 303 | 1.057 | 35.0 | -27.3 | 56.4 | 96.0 |
 | damped | 2010-2019 | 1530 | 1.094 | 58.3 | -40.0 | 46.1 | 95.2 |

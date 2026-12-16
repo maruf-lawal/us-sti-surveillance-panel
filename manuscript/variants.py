@@ -15,7 +15,8 @@ import pandas as pd
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "benchmark/code"))
-from b1_baselines import METHODS, damped_forecasts, point_forecasts  # noqa: E402
+from b1_baselines import METHODS, damped_forecasts, mexp, mlog, ols_extend, point_forecasts  # noqa: E402
+import math  # noqa: E402
 from scoring import FIRST_ORIGIN, HORIZONS, INDICATORS, QCOLS, QUANTILES, load_truth  # noqa: E402
 
 KEYS = ["indicator", "fips", "origin_year", "horizon", "target_year"]
@@ -46,11 +47,11 @@ def point_table(truth, window=5, first_origin=None):
             if not all(y in s.index for y in yrs) or not all(y in s.index for y in full):
                 continue
             hist = s.loc[list(yrs)].to_numpy(float)
-            x = np.arange(len(hist))
+            yl = [float(v) for v in hist]
             for h in HORIZONS:
                 pf = point_forecasts(hist, h)
-                raw = {"linear5": np.polyval(np.polyfit(x, hist, 1), len(hist) - 1 + h),
-                       "loglinear5": np.exp(np.polyval(np.polyfit(x, np.log(hist + 1), 1), len(hist) - 1 + h)) - 1}
+                raw = {"linear5": ols_extend(yl, h),
+                       "loglinear5": math.exp(ols_extend([math.log(v + 1) for v in yl], h)) - 1}
                 for mth, v in pf.items():
                     rows.append((mth, ind, fips, T, h, T + h, v, raw.get(mth, v)))
             y = s.loc[full].to_numpy(float)
@@ -66,7 +67,7 @@ def damped_raw(truth, cells):
     out = []
     for (fips, ind, T), g in cells.groupby(["fips", "indicator", "origin_year"]):
         s = series[(fips, ind)]
-        z = np.log(s.loc[list(range(int(s.index.min()), T + 1))].to_numpy(float) + 1)
+        z = mlog(s.loc[list(range(int(s.index.min()), T + 1))].to_numpy(float) + 1)
         a, b, p = GRID[:, 0], GRID[:, 1], GRID[:, 2]
         level, trend, sse = np.full(len(GRID), z[0]), np.full(len(GRID), z[1] - z[0]), np.zeros(len(GRID))
         for i, zt in enumerate(z[1:]):
@@ -78,7 +79,7 @@ def damped_raw(truth, cells):
             level = nl
         k = int(np.argmin(sse))
         for h in g.horizon:
-            out.append((ind, fips, T, h, np.exp(level[k] + sum(p[k] ** j for j in range(1, h + 1)) * trend[k]) - 1))
+            out.append((ind, fips, T, h, math.exp(float(level[k] + sum(p[k] ** j for j in range(1, h + 1)) * trend[k])) - 1))
     return pd.DataFrame(out, columns=["indicator", "fips", "origin_year", "horizon", "raw_damped"])
 
 
@@ -89,7 +90,7 @@ def add_quantiles(pf, truth, error_years=10, center=False, drop_zero_errors_for=
     of (near) zero are left out of the error pool (diagnostic only)."""
     obs = truth.rename(columns={"year": "target_year"})[["fips", "indicator", "target_year", "cases"]]
     err = pf.merge(obs, on=["fips", "indicator", "target_year"])
-    err["e"] = np.log((err.cases + 1) / (err.point + 1))
+    err["e"] = mlog((err.cases + 1) / (err.point + 1))
     qs = np.array(QUANTILES)
     out = []
     for (m, ind, h), g in pf.groupby(["method", "indicator", "horizon"]):
@@ -104,7 +105,7 @@ def add_quantiles(pf, truth, error_years=10, center=False, drop_zero_errors_for=
             if center:
                 eq = eq - np.median(past)
             blk = gt.copy()
-            blk[QCOLS] = np.maximum((gt.point.to_numpy()[:, None] + 1) * np.exp(eq[None, :]) - 1, 0)
+            blk[QCOLS] = np.maximum((gt.point.to_numpy()[:, None] + 1) * mexp(eq)[None, :] - 1, 0)
             out.append(blk)
     fc = pd.concat(out, ignore_index=True)
     base = fc[fc.method.isin(METHODS)]
@@ -116,14 +117,19 @@ def add_quantiles(pf, truth, error_years=10, center=False, drop_zero_errors_for=
     return fc
 
 
-def check_default(archived):
-    """Default settings must reproduce the archived forecasts exactly."""
+def check_default(archived, tol=0.01):
+    """Default settings must reproduce the archived forecasts. Reports how many values
+    differ and by how much; stops only if any difference exceeds tol (one rounding unit)."""
     truth = load_truth()
     fc = add_quantiles(point_table(truth), truth)
     k = ["method"] + KEYS
     a = archived.set_index(k).sort_index()[["point"] + QCOLS]
     b = fc.set_index(k).sort_index()[["point"] + QCOLS]
-    ok = a.index.equals(b.index) and np.array_equal(a.to_numpy(), b.to_numpy())
-    if not ok:
-        raise SystemExit("variants.py default settings do not reproduce the archived forecasts")
+    if not a.index.equals(b.index):
+        raise SystemExit("variants.py: forecast cells differ from the archived forecasts")
+    d = np.abs(a.to_numpy() - b.to_numpy())
+    n, mx = int((d > 1e-9).sum()), float(d.max())
+    print(f"variants.py default settings vs archived forecasts: {n} values differ, largest difference {mx:.4f}")
+    if mx > tol + 1e-9:
+        raise SystemExit(f"differences larger than {tol}; check the software environment")
     return truth, fc

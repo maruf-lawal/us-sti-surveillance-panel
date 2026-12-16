@@ -1,5 +1,4 @@
 {
- "variants_reproduce_archived": true,
  "n_forecasts": 65880,
  "n_scored": 51264,
  "n_scored_per_method": 8544,
@@ -252,7 +251,7 @@
  "rel|combination|chlamydia|2010-2019": 1.082,
  "rel|combination|chlamydia|2020-2021": 0.98,
  "rel|combination|chlamydia|2022-2023": 1.05,
- "rel|combination|congenital_syphilis|2010-2019": 1.093,
+ "rel|combination|congenital_syphilis|2010-2019": 1.094,
  "rel|combination|congenital_syphilis|2020-2021": 0.974,
  "rel|combination|congenital_syphilis|2022-2023": 1.057,
  "rel|combination|early_syphilis|2010-2019": 1.948,
@@ -339,9 +338,9 @@
  },
  "s4_mean5_5y_2020": 0.97,
  "lin_es_wis_orig": 674.7,
- "lin_es_wis_diag": 169.4,
+ "lin_es_wis_diag": 169.7,
  "lin_es_cov_orig": 98.8,
- "lin_es_cov_diag": 96.1,
+ "lin_es_cov_diag": 96.2,
  "lin_rel_diag|2010-2019": 1.207,
  "lin_rel_diag|2020-2021": 1.091,
  "lin_rel_diag|2022-2023": 1.095,
@@ -358,8 +357,8 @@
  "dec_share_dispersion_gap_pct": 97.0,
  "dec_comb_share_dispersion_gap_pct": 98.0,
  "truncated": {
-  "linear5": 348,
-  "loglinear5": 255,
+  "linear5": 330,
+  "loglinear5": 242,
   "damped": 167
  },
  "lin_es_2010_states_better": 0,

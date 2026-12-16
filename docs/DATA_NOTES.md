@@ -24,7 +24,7 @@ July 1 resident population estimates. Totals across races combine the six race g
 
 ## Maryland 2021
 
-The Maryland Department of Health reported that, because of a network security incident in December 2021, it was not able to complete its 2021 STI data reporting (Maryland Department of Health, Center for STI Prevention, 2022 annual report). CDC's own materials note that 2021 STD surveillance data were not available for Maryland. In AtlasPlus, Maryland's 2021 cells are flagged "Data suppressed" with no rate, yet a count is still returned (for example 30,452 chlamydia cases). From version 1.1.0 these counts are kept in `cases_as_returned` and left blank in `cases`. CDC's national totals for 2021 include them, which is why the state-to-national check uses counts as returned.
+The Maryland Department of Health reported that, because of a 2021 network security incident, it was not able to complete its 2021 STI data reporting (Maryland Department of Health, 2022 Annual Maryland STI Report, issued 1 April 2024). CDC's own materials note that 2021 STD surveillance data were not available for Maryland. In AtlasPlus, Maryland's 2021 cells are flagged "Data suppressed" with no rate, yet a count is still returned (for example 30,452 chlamydia cases). From version 1.1.0 these counts are kept in `cases_as_returned` and left blank in `cases`. CDC's national totals for 2021 include them, which is why the state-to-national check uses counts as returned.
 
 ## Cross-check sources
 

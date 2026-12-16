@@ -38,6 +38,7 @@ making a new benchmark version.
 """
 import argparse
 import datetime
+import math
 import numpy as np
 import pandas as pd
 
@@ -48,13 +49,40 @@ ERROR_YEARS = 10
 METHODS = ["persistence", "mean5", "linear5", "loglinear5"]
 
 
+# log and exp are taken with Python's math module (the platform C library) rather than
+# NumPy's vectorized versions, whose last digit can depend on the processor.
+_LOG = np.frompyfunc(math.log, 1, 1)
+_EXP = np.frompyfunc(math.exp, 1, 1)
+
+
+def mlog(a):
+    return _LOG(np.asarray(a, dtype=float)).astype(float)
+
+
+def mexp(a):
+    return _EXP(np.asarray(a, dtype=float)).astype(float)
+
+
+def ols_extend(y, h):
+    """Least-squares straight line through y[0..n-1] (at x = 0..n-1), evaluated at x = n-1+h.
+
+    Written out with the closed-form formula in plain Python arithmetic, so that the
+    result is the same on every computer (library fitting routines can differ in the
+    last digit between installations)."""
+    n = len(y)
+    xbar = (n - 1) / 2
+    ybar = sum(y) / n
+    sxx = sum((i - xbar) ** 2 for i in range(n))
+    slope = sum((i - xbar) * (y[i] - ybar) for i in range(n)) / sxx
+    return ybar + slope * (n - 1 + h - xbar)
+
+
 def point_forecasts(hist, h):
     """hist: cases for the latest WINDOW years (oldest first). Returns {method: forecast}."""
-    x = np.arange(len(hist))
-    xt = len(hist) - 1 + h
-    lin = np.polyval(np.polyfit(x, hist, 1), xt)
-    loglin = np.exp(np.polyval(np.polyfit(x, np.log(hist + 1), 1), xt)) - 1
-    return {"persistence": hist[-1], "mean5": hist.mean(), "linear5": max(lin, 0.0), "loglinear5": max(loglin, 0.0)}
+    y = [float(v) for v in hist]
+    lin = ols_extend(y, h)
+    loglin = math.exp(ols_extend([math.log(v + 1) for v in y], h)) - 1
+    return {"persistence": y[-1], "mean5": sum(y) / len(y), "linear5": max(lin, 0.0), "loglinear5": max(loglin, 0.0)}
 
 
 # Damped trend: Holt's linear method with a damped trend, applied to log(y + 1).
@@ -77,7 +105,7 @@ def damped_forecasts(y, horizons):
     criterion sums squared one-step errors from the third year on: the second year's
     error is left out because the starting trend is built from that year.
     """
-    z = np.log(y + 1.0)
+    z = mlog(y + 1.0)
     a, b, p = GRID[:, 0], GRID[:, 1], GRID[:, 2]
     level = np.full(len(GRID), z[0])
     trend = np.full(len(GRID), z[1] - z[0])
@@ -93,7 +121,7 @@ def damped_forecasts(y, horizons):
     out = {}
     for h in horizons:
         damp = sum(p[k] ** i for i in range(1, h + 1))
-        out[h] = max(float(np.exp(level[k] + damp * trend[k]) - 1), 0.0)
+        out[h] = max(math.exp(float(level[k] + damp * trend[k])) - 1, 0.0)
     return out
 
 
@@ -124,7 +152,7 @@ def make_forecasts(truth, window=WINDOW, error_years=ERROR_YEARS, last_origin=No
     # 2. past errors on the log scale: log((y+1)/(forecast+1))
     obs = truth.rename(columns={"year": "target_year"})[["fips", "indicator", "target_year", "cases"]]
     err = pf.merge(obs, on=["fips", "indicator", "target_year"])
-    err["e"] = np.log((err.cases + 1) / (err.point + 1))
+    err["e"] = mlog((err.cases + 1) / (err.point + 1))
 
     # 3. quantiles from each method's earlier errors (target year <= origin year)
     qs = np.array(QUANTILES)
@@ -136,7 +164,7 @@ def make_forecasts(truth, window=WINDOW, error_years=ERROR_YEARS, last_origin=No
             if len(past) < 30:          # not enough earlier errors to form a range
                 continue
             eq = np.quantile(past, qs)  # linear interpolation (NumPy default)
-            qv = np.maximum((gt.point.to_numpy()[:, None] + 1) * np.exp(eq[None, :]) - 1, 0)
+            qv = np.maximum((gt.point.to_numpy()[:, None] + 1) * mexp(eq)[None, :] - 1, 0)
             blk = gt.copy()
             blk[QCOLS] = qv
             blk["n_errors"] = len(past)

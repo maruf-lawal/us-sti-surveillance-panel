@@ -91,7 +91,7 @@ combination,congenital_syphilis,Oregon,42,33,44.366,33.842,-33.842,54.762,95.238
 combination,congenital_syphilis,Pennsylvania,42,42,59.815,34.778,-22.548,64.286,95.238,3.556,1.149,1,0
 combination,congenital_syphilis,Rhode Island,42,12,84.742,100.0,-92.0,61.905,100.0,0.476,1.088,1,0
 combination,congenital_syphilis,South Carolina,42,39,47.345,39.444,-22.433,52.381,95.238,2.575,0.891,1,0
-combination,congenital_syphilis,South Dakota,42,27,67.542,69.7,-64.5,50.0,85.714,4.375,0.994,1,0
+combination,congenital_syphilis,South Dakota,42,27,67.56,69.7,-64.5,50.0,85.714,4.375,0.994,1,0
 combination,congenital_syphilis,Tennessee,42,42,121.96,52.293,-37.578,42.857,90.476,6.18,1.023,1,0
 combination,congenital_syphilis,Texas,42,42,38.721,36.019,4.746,54.762,92.857,107.236,1.333,1,0
 combination,congenital_syphilis,Utah,42,21,80.082,82.75,-78.812,45.238,100.0,1.043,0.87,1,0
@@ -99,7 +99,7 @@ combination,congenital_syphilis,Vermont,42,3,100.0,100.0,-100.0,85.714,100.0,0.1
 combination,congenital_syphilis,Virginia,42,39,44.286,30.667,-19.3,52.381,97.619,2.219,0.992,1,0
 combination,congenital_syphilis,Washington,42,36,48.942,48.838,-48.456,40.476,97.619,5.071,0.855,1,0
 combination,congenital_syphilis,West Virginia,42,24,64.866,58.8,-50.633,42.857,97.619,1.535,0.972,1,0
-combination,congenital_syphilis,Wisconsin,42,30,63.569,71.125,-69.827,35.714,100.0,2.245,0.968,1,0
+combination,congenital_syphilis,Wisconsin,42,30,63.585,71.125,-69.827,35.714,100.0,2.245,0.968,1,0
 combination,congenital_syphilis,Wyoming,42,6,88.417,96.5,-96.5,80.952,100.0,0.2,1.02,1,0
 combination,early_syphilis,Alabama,42,42,43.285,33.063,-11.1,33.333,100.0,346.718,1.792,1,0
 combination,early_syphilis,Alaska,42,42,97.327,73.617,-37.474,11.905,85.714,78.628,1.868,1,0
@@ -481,7 +481,7 @@ linear5,congenital_syphilis,Maine,42,6,86.667,100.0,-100.0,85.714,100.0,0.315,1.
 linear5,congenital_syphilis,Maryland,36,36,49.71,41.944,-8.0,47.222,97.222,8.815,1.795,1,0
 linear5,congenital_syphilis,Massachusetts,42,33,57.983,65.0,-47.0,35.714,80.952,2.646,1.223,1,0
 linear5,congenital_syphilis,Michigan,42,42,47.074,39.498,-32.421,45.238,97.619,5.531,1.309,1,0
-linear5,congenital_syphilis,Minnesota,42,30,66.207,66.952,-39.914,52.381,100.0,2.871,0.904,1,0
+linear5,congenital_syphilis,Minnesota,42,30,66.207,66.952,-39.914,52.381,100.0,2.87,0.904,1,0
 linear5,congenital_syphilis,Mississippi,42,33,99.361,90.811,-52.615,30.952,76.19,10.791,1.0,1,0
 linear5,congenital_syphilis,Missouri,42,42,88.258,58.333,-49.526,38.095,100.0,6.274,0.881,1,0
 linear5,congenital_syphilis,Montana,42,18,68.037,80.889,-80.889,71.429,100.0,1.34,0.933,1,0

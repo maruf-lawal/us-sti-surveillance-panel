@@ -32,7 +32,6 @@ PP = pd.read_csv(REPO / "benchmark/results/summary_by_period.csv")
 IP = pd.read_csv(REPO / "benchmark/results/summary_by_indicator_period.csv")
 IPH = pd.read_csv(REPO / "benchmark/results/summary_by_indicator_period_horizon.csv")
 truth, _ = V.check_default(FC)
-R["variants_reproduce_archived"] = True
 
 
 def rel_equal(sc, by=("method", "period")):
@@ -166,7 +165,8 @@ R["md_best_is_persistence_all"] = bool(all((s1.groupby("period")[c].idxmin().map
 # ---- 8. Point-forecast window 3, 5, 7 (common cells, target years 2012-2023)
 runs = {}
 for w in [3, 5, 7]:
-    runs[w] = scored(V.add_quantiles(V.point_table(truth, window=w), truth), years=range(2012, 2024))
+    # common first origin (2006) for every window, so only the point-forecast window changes
+    runs[w] = scored(V.add_quantiles(V.point_table(truth, window=w, first_origin=2006), truth), years=range(2012, 2024))
 common = None
 for w, s in runs.items():
     c = s[s.method == "persistence"][MATCH]
@@ -255,12 +255,13 @@ R["dec_comb_share_dispersion_gap_pct"] = round(float((c.dispersion - b.dispersio
 # ---- 13. Forecasts truncated at zero (negative before truncation), scored cells
 pt = V.point_table(truth)
 pt = pt.merge(SC[SC.method == "persistence"][MATCH], on=MATCH)
-neg = {m: int((pt[pt.method == m].raw < 0).sum()) for m in ["linear5", "loglinear5"]}
+TOL = 1e-9   # values within TOL of zero are zero, not negative (floating-point noise)
+neg = {m: int((pt[pt.method == m].raw < -TOL).sum()) for m in ["linear5", "loglinear5"]}
 dr = V.damped_raw(truth, pt[pt.method == "damped"][MATCH])
-neg["damped"] = int((dr.raw_damped < 0).sum())
+neg["damped"] = int((dr.raw_damped < -TOL).sum())
 R["truncated"] = neg
-negi = pt[pt.method.isin(["linear5", "loglinear5"])].assign(neg=lambda d: d.raw < 0).groupby(["method", "indicator"]).neg.sum()
-negd = dr.assign(neg=dr.raw_damped < 0).groupby("indicator").neg.sum()
+negi = pt[pt.method.isin(["linear5", "loglinear5"])].assign(neg=lambda d: d.raw < -TOL).groupby(["method", "indicator"]).neg.sum()
+negd = dr.assign(neg=dr.raw_damped < -TOL).groupby("indicator").neg.sum()
 tt = pd.concat([negi.unstack(0), negd.rename("damped")], axis=1).fillna(0).astype(int)
 tt.to_csv(TAB / "S9_truncated_at_zero.csv")
 

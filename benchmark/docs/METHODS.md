@@ -16,6 +16,8 @@ Let y(t) be the reported count for a state and indicator in year t, T the origin
 
 A forecast is made only when every year of history a method needs is present, and the same rule is applied to all methods so that they cover the same forecasts. A missing year (for example Maryland 2021, which CDC flags as suppressed) therefore removes that state's forecasts from every origin whose history includes it. The five-year window is the same for every state and indicator and was not tuned against the scored years.
 
+The straight lines are fitted with the closed-form least-squares formula in plain arithmetic, and logarithms and exponentials use Python's standard math library, so that the forecasts are the same on every computer.
+
 ## Damped trend
 
 `damped` is Holt's linear method with a damped trend, applied to z(t) = log(y(t) + 1) using every year from 2000 up to the origin. With level ℓ, trend b, level weight α, trend weight β and damping factor φ < 1:
