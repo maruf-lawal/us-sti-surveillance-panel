@@ -4,7 +4,7 @@
 
 This DOI always points to the latest version. Version 1.1.0: https://doi.org/@@PANEL_DOI@@ · Version 1.0.0: https://doi.org/10.5281/zenodo.24721064
 
-A tidy, documented panel of reported syphilis and chlamydia cases for the United States, the 50 states, the District of Columbia and seven territories, by year, sex and age group, with matching Census population denominators and rates.
+A tidy, documented panel of reported syphilis and chlamydia cases for the United States, the 50 states, the District of Columbia, five U.S. territories and two freely associated states, by year, sex and age group, with matching Census population denominators and rates.
 
 All inputs are public U.S. government data: case counts from CDC's NCHHSTP AtlasPlus and population estimates from the U.S. Census Bureau. Every raw file is included unchanged, with its source address, download date and SHA-256 fingerprint, and every step from download to final table is a short script that anyone can rerun.
 
