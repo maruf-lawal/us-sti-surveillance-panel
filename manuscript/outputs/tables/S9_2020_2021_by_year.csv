@@ -1,0 +1,13 @@
+method,period,relative_wis
+combination,2020,1.149
+combination,2021,1.083
+damped,2020,1.076
+damped,2021,1.071
+linear5,2020,1.391
+linear5,2021,1.188
+loglinear5,2020,1.411
+loglinear5,2021,1.338
+mean5,2020,0.949
+mean5,2021,1.091
+persistence,2020,1.0
+persistence,2021,1.0

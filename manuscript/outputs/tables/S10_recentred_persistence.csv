@@ -1,0 +1,13 @@
+indicator,period,coverage95,below
+chlamydia,2010-2019,96.5,19
+chlamydia,2020-2021,82.8,46
+chlamydia,2022-2023,95.0,8
+congenital_syphilis,2010-2019,94.4,30
+congenital_syphilis,2020-2021,89.8,0
+congenital_syphilis,2022-2023,95.4,3
+early_syphilis,2010-2019,95.4,8
+early_syphilis,2020-2021,98.3,0
+early_syphilis,2022-2023,96.0,3
+ps_syphilis,2010-2019,95.1,6
+ps_syphilis,2020-2021,95.0,3
+ps_syphilis,2022-2023,96.0,3

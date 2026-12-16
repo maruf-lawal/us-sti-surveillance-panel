@@ -1,0 +1,13 @@
+indicator,period,method,relative_wis
+chlamydia,2010-2019,persistence,1.0
+chlamydia,2020-2021,damped,0.911
+chlamydia,2022-2023,damped,0.968
+congenital_syphilis,2010-2019,persistence,1.0
+congenital_syphilis,2020-2021,combination,0.974
+congenital_syphilis,2022-2023,persistence,1.0
+early_syphilis,2010-2019,persistence,1.0
+early_syphilis,2020-2021,mean5,0.954
+early_syphilis,2022-2023,persistence,1.0
+ps_syphilis,2010-2019,mean5,0.988
+ps_syphilis,2020-2021,mean5,0.99
+ps_syphilis,2022-2023,mean5,0.985
