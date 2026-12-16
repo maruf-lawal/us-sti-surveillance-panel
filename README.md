@@ -83,6 +83,10 @@ This rebuilds the panel from the archived raw files in `data/raw/`, reruns the c
 
 The `benchmark/` folder holds a separate, separately cited release built on this panel: an open benchmark for forecasts of reported syphilis and chlamydia cases in U.S. states, with scored forecasts from six simple reference methods and a script to score new forecasts (https://doi.org/10.5281/zenodo.24755669, all versions). See `benchmark/README.md`.
 
+## Manuscript reproduction
+
+The `manuscript/` folder regenerates every number, table and figure in the paper describing the panel and benchmark (`python manuscript/reproduce_all.py`; see `manuscript/README.md`).
+
 ## How to cite
 
 Please cite the archived release:
