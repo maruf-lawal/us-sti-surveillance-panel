@@ -18,6 +18,7 @@ Georgia,2019,ps_syphilis,both,1750,1750,True,"CDC STI Surveillance 2023, Table 1
 Alabama,2023,total_syphilis,both,3794,3794,True,"CDC STI Surveillance 2023, Table 3"
 California,2019,total_syphilis,both,28811,28811,True,"CDC STI Surveillance 2023, Table 3"
 Florida,2023,total_syphilis,both,18800,18799,False,"CDC STI Surveillance 2023, Table 3"
+Florida,2023,congenital_syphilis,both,236,235,False,"CDC STI Surveillance 2023, State Ranking Table 4"
 Louisiana,2022,chlamydia,both,36200,36200,True,"CDC STI Surveillance 2022, State Ranking Table 2"
 Mississippi,2022,chlamydia,both,22968,22968,True,"CDC STI Surveillance 2022, State Ranking Table 2"
 Alaska,2022,chlamydia,both,5338,5338,True,"CDC STI Surveillance 2022, State Ranking Table 2"

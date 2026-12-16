@@ -56,34 +56,71 @@ stats["last_state_year"] = last_state_year
 first_late = int(av.loc["unknown_duration_late_syphilis"][lambda x: x > 0].index.min())
 stats["first_state_year_late_syphilis"] = first_late
 say(f"  note: unknown-duration/late syphilis (and so total syphilis) is available by state only from {first_late}")
-check("State data complete for 2000-2023 for chlamydia and P&S syphilis",
-      bool((av.loc[["chlamydia", "ps_syphilis"], list(range(2000, 2024))] == 51).all().all()))
-check("State data for 2024 not yet released by CDC (expected)", bool((av[2024].fillna(0) == 0).all()),
-      "no state-level 2024 data in AtlasPlus at download; national 2024 provisional only")
+av_ret = tot.groupby(["indicator", "year"], observed=True).cases_as_returned.apply(lambda x: int(x.notna().sum())).unstack()
+check("CDC returned state counts for all 51 jurisdictions, 2000-2023, for chlamydia and P&S syphilis",
+      bool((av_ret.loc[["chlamydia", "ps_syphilis"], list(range(2000, 2024))] == 51).all().all()))
+say("  (in the cases column, Maryland 2021 is blank because CDC flags it as suppressed; see 2b)")
+check("No state-level 2024 counts in this AtlasPlus extraction (expected)", bool((av[2024].fillna(0) == 0).all()),
+      "national 2024 values are provisional; state 2024 values were not in AtlasPlus at download")
+
+# 2b. Counts CDC flags as suppressed
+say("\n2b. Cells CDC flags 'Data suppressed' but for which it still returns a count")
+sup = P[(P.suppression == "Data suppressed") & P.cases_as_returned.notna()]
+say(sup.groupby(["geography", "year", "indicator"], observed=True).size().rename("cells").to_string()
+    if len(sup) else "  none")
+say("  These counts are kept in cases_as_returned; cases is blank, and derived totals that use them are blank.")
+check("Suppressed counts are blank in cases", bool(sup.cases.isna().all()), f"{len(sup)} cells")
+stats["n_suppressed_cells_with_count"] = int(len(sup))
+say("  Note: 'Data not available' with a count occurs only for unknown-age rows. CDC gives no rate for")
+say("  them (no population for unknown age); the counts are valid and are used in the age checks below.")
+dna = P[(P.suppression == "Data not available") & P.cases.notna()]
+check("'Data not available' rows with counts are all unknown-age rows", bool((dna.age_group == "unknown").all()),
+      f"{len(dna):,} rows")
 
 # 3. States sum to national
 say("\n3. Sum of 50 states + DC vs national total (both sexes, all ages)")
-nat = P[(P.level == "national") & (P.sex == "both") & (P.age_group == "all_ages")].set_index(["indicator", "year"]).cases
-ssum = tot.groupby(["indicator", "year"]).cases.sum(min_count=51)
+say("  Uses counts as returned by CDC (CDC's national totals include Maryland 2021), and only")
+say("  indicator-years with a count for all 51 jurisdictions.")
+nat = (P[(P.level == "national") & (P.sex == "both") & (P.age_group == "all_ages")]
+       .set_index(["indicator", "year"]).cases_as_returned)
+ssum = tot.groupby(["indicator", "year"], observed=True).cases_as_returned.sum(min_count=51)
 cmp_ = pd.concat([ssum.rename("states"), nat.rename("national")], axis=1).dropna()
+cmp_["diff"] = cmp_.states - cmp_.national
 cmp_["diff_pct"] = (cmp_.states / cmp_.national - 1) * 100
-worst = cmp_.diff_pct.abs().max()
-say(f"  compared {len(cmp_)} indicator-years; largest difference {worst:.3f}%")
-say(cmp_[cmp_.diff_pct.abs() > 0.5].to_string() if (cmp_.diff_pct.abs() > 0.5).any() else "  none above 0.5%")
-check("States sum to national within 0.5% (territories excluded from national)", worst <= 0.5, f"max {worst:.3f}%")
-stats["state_sum_vs_national_max_diff_pct"] = round(float(worst), 3)
+n_exact = int((cmp_["diff"] == 0).sum())
+say(f"  compared {len(cmp_)} indicator-years; exact matches {n_exact}; largest difference {cmp_.diff_pct.abs().max():.3f}%")
+say(cmp_[cmp_["diff"] != 0].to_string() if n_exact < len(cmp_) else "  no differences")
+check("States sum exactly to the national total in every comparable indicator-year", n_exact == len(cmp_),
+      f"{n_exact} of {len(cmp_)}")
+stats["state_sum_vs_national_n"] = int(len(cmp_))
+stats["state_sum_vs_national_exact"] = n_exact
 
 # 4. Age groups sum to all ages; sexes sum to both
 say("\n4. Internal consistency")
-agesub = st[(st.age_group != "all_ages") & st.indicator.isin(["chlamydia", "ps_syphilis"])]
-a_sum = agesub.groupby(["geography", "indicator", "year", "sex"]).cases.sum(min_count=1)
-a_all = st[st.age_group == "all_ages"].set_index(["geography", "indicator", "year", "sex"]).cases
-j = pd.concat([a_sum.rename("sum_ages"), a_all.rename("all_ages")], axis=1).dropna()
-exact = float((j.sum_ages == j.all_ages).mean() * 100)
-say(f"  age groups (incl. unknown) sum exactly to all-ages total in {exact:.1f}% of {len(j):,} cells")
-say(f"  largest shortfall: {(j.all_ages - j.sum_ages).max():.0f} cases (suppressed cells explain gaps)")
-check("Age groups sum to total in at least 95% of cells", exact >= 95)
-stats["age_sum_exact_pct"] = round(exact, 1)
+# Age check: every indicator with age breakdowns; uses counts as returned; requires all ten age
+# groups plus unknown age to be present (incomplete sets are reported separately, not compared).
+AGE_IND = ["chlamydia", "ps_syphilis", "early_non_ps_syphilis", "early_syphilis", "unknown_duration_late_syphilis"]
+keys = ["geography", "indicator", "year", "sex"]
+agesub = st[(st.age_group != "all_ages") & st.indicator.isin(AGE_IND)]
+g = agesub.groupby(keys, observed=True).cases_as_returned
+a_sum = g.sum(min_count=1)
+n_age = g.count()
+a_all = st[(st.age_group == "all_ages") & st.indicator.isin(AGE_IND)].set_index(keys).cases_as_returned
+j = pd.concat([a_sum.rename("sum_ages"), n_age.rename("n_groups"), a_all.rename("all_ages")], axis=1)
+j = j[j.all_ages.notna()]
+complete = j[j.n_groups == 11]
+incomplete = j[(j.n_groups > 0) & (j.n_groups < 11)]
+n_exact_age = int((complete.sum_ages == complete.all_ages).sum())
+say(f"  age groups (10 groups + unknown) vs all-ages total: {n_exact_age:,} of {len(complete):,} complete sets match exactly")
+say("  by indicator: " + ", ".join(f"{k} {int(v):,}" for k, v in complete.groupby(level="indicator", observed=True).size().items()))
+say(f"  incomplete age sets (some age groups missing), not compared: {len(incomplete):,}")
+if len(incomplete):
+    say("    " + incomplete.reset_index().groupby(["indicator", "year"], observed=True).size().to_string().replace("\n", "\n    "))
+check("Age groups sum exactly to the all-ages total in every complete set", n_exact_age == len(complete),
+      f"{n_exact_age} of {len(complete)}")
+stats["age_sum_n_complete"] = int(len(complete))
+stats["age_sum_exact"] = n_exact_age
+stats["age_sum_n_incomplete"] = int(len(incomplete))
 sx = st[(st.age_group == "all_ages") & st.indicator.isin(["chlamydia", "ps_syphilis", "early_non_ps_syphilis"])]
 sw = sx.pivot_table(index=["geography", "indicator", "year"], columns="sex", values="cases", aggfunc="first").dropna()
 unk = (sw.both - sw.male - sw.female)
@@ -112,11 +149,11 @@ check("CDC and Census state totals agree within 5% in every state-year", ratio.a
 stats["cdc_vs_census_pop_median_diff_pct"] = round(float(ratio.median()), 2)
 stats["cdc_vs_census_pop_max_abs_diff_pct"] = round(float(ratio.abs().max()), 2)
 rr = need.dropna(subset=["cdc_rate", "rate_census_per_100k"])
-rr = rr[rr.cases >= 20]
+rr = rr[(rr.cases >= 20) & (rr.rate_source == "CDC")]   # only rates CDC publishes
 rdiff = (rr.rate_census_per_100k / rr.cdc_rate - 1) * 100
 stats["rate_diff_median_pct"] = round(float(rdiff.median()), 2)
 stats["rate_diff_p95_abs_pct"] = round(float(rdiff.abs().quantile(.95)), 2)
-say(f"  Census-based vs CDC rate (cells with >=20 cases): median diff {rdiff.median():.2f}%, 95th pct |diff| {rdiff.abs().quantile(.95):.2f}%")
+say(f"  Census-based vs CDC-published rate (cells with >=20 cases): median diff {rdiff.median():.2f}%, 95th pct |diff| {rdiff.abs().quantile(.95):.2f}%")
 
 # 6. Range checks
 say("\n6. Range checks (state, both sexes, all ages, Census-based rate per 100k)")
@@ -135,8 +172,9 @@ jj = jj[(jj.cases >= 1000) & (jj.prev >= 1000)]
 jj = jj.assign(change_pct=(jj.cases / jj.prev - 1) * 100)
 flag = jj[jj.change_pct.abs() >= 40][["geography", "indicator", "year", "prev", "cases", "change_pct"]]
 say(flag.round(1).to_string(index=False) if len(flag) else "  none")
-say("  These are not errors in the panel (values match AtlasPlus) but may reflect reporting or")
-say("  surveillance-system changes rather than real changes in infections.")
+say("  Flagged for review only; values are as served by AtlasPlus and are not altered. Large changes")
+say("  may reflect changes in transmission, testing or reporting. Thresholds (40%, 1,000 cases in both")
+say("  years, three indicators) are screening choices for this panel, not external standards.")
 flag.to_csv(OUT / "qa_large_year_changes.csv", index=False)
 stats["n_large_year_changes"] = int(len(flag))
 
@@ -147,7 +185,9 @@ ua = ua.pivot_table(index=["geography", "indicator", "year"], columns="age_group
 ua["unknown_pct"] = ua["unknown"] / ua["all_ages"] * 100
 hi_ua = ua[(ua.unknown_pct > 10) & (ua.all_ages >= 100)].reset_index()
 say(hi_ua.round(1).to_string(index=False) if len(hi_ua) else "  none")
-say("  Age-specific counts in these cells undercount every age group.")
+say("  Screening rule: chlamydia and P&S syphilis, state-years with at least 100 cases and more than 10%")
+say("  of unknown age. Age-specific counts in these cells undercount every age group; all-ages totals")
+say("  are unaffected.")
 hi_ua.to_csv(OUT / "qa_unknown_age.csv", index=False)
 stats["n_high_unknown_age_cells"] = int(len(hi_ua))
 
@@ -174,6 +214,7 @@ ref = [
     ("Alabama", 2023, "total_syphilis", "both", 3794, "CDC STI Surveillance 2023, Table 3"),
     ("California", 2019, "total_syphilis", "both", 28811, "CDC STI Surveillance 2023, Table 3"),
     ("Florida", 2023, "total_syphilis", "both", 18799, "CDC STI Surveillance 2023, Table 3"),
+    ("Florida", 2023, "congenital_syphilis", "both", 235, "CDC STI Surveillance 2023, State Ranking Table 4"),
     ("Louisiana", 2022, "chlamydia", "both", 36200, "CDC STI Surveillance 2022, State Ranking Table 2"),
     ("Mississippi", 2022, "chlamydia", "both", 22968, "CDC STI Surveillance 2022, State Ranking Table 2"),
     ("Alaska", 2022, "chlamydia", "both", 5338, "CDC STI Surveillance 2022, State Ranking Table 2"),
@@ -189,9 +230,13 @@ for geo, yr, ind, sex, exp, src in ref:
         check(f"{geo} {yr} {ind} {sex}: panel {int(got):,} = published {exp:,}", True)
     else:
         say(f"[WARN] {geo} {yr} {ind} {sex}: panel {got} vs published {exp:,} ({src}). "
-            "AtlasPlus is refreshed after each annual report, so small late corrections are expected; "
-            "value as served by AtlasPlus at download.")
+            "Value kept as served by AtlasPlus at download.")
         warns.append(f"{geo} {yr} {ind}: panel {got} vs report {exp}")
+say("  Note on Florida 2023: the panel's congenital syphilis count (236) is one more than in the 2023")
+say("  report (235), which accounts for the one-case difference in total syphilis (18,800 vs 18,799).")
+say("  CDC's 2024 provisional report also revised the 2023 national congenital total (3,878, as in the")
+say("  panel) from the 3,882 printed in the 2023 report, so the difference is consistent with a later")
+say("  revision; the panel keeps the value as served.")
 pd.DataFrame(spot).to_csv(OUT / "qa_spot_checks.csv", index=False)
 stats["spot_checks_n"] = len(spot)
 stats["spot_checks_matched"] = int(sum(s["match"] for s in spot))

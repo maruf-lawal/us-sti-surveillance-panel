@@ -10,7 +10,12 @@ Output: data/processed/sti_state_panel.csv (long format) plus two smaller
 convenience files. You do not need to open this script.
 
 Key rules (also in docs/CODEBOOK.md):
-* Case counts and CDC's own rates/denominators are kept exactly as CDC reports them.
+* Case counts and CDC's own rates/denominators are kept exactly as CDC reports them, with one
+  exception: where CDC flags a cell "Data suppressed" but still returns a count (Maryland 2021,
+  whose 2021 reporting could not be finalized), the count is kept in cases_as_returned and the
+  analysis column cases is left blank. Derived totals are built from cases, so they are blank too.
+* rate_source says where cdc_rate comes from: "CDC" for rates CDC publishes, "Calculated" for
+  derived early and total syphilis (summed count / CDC's P&S denominator for the same group).
 * census_population is computed independently from Census Bureau files:
     2000-2009 intercensal (st-est00int-agesex), 2010-2019 intercensal
     (sc-est2020int-alldata6), 2020-2024 Vintage 2025 (sc-est2025-alldata6).
@@ -61,6 +66,9 @@ def load_atlasplus():
     df["age_group"] = df.age_id.map(AGE)
     df["level"] = np.where(df.geo_id == 5000, "national",
                            np.where(df.fips.astype(int) >= 60, "territory", "state"))
+    # Counts CDC flags as suppressed are not used in analysis (kept in cases_as_returned)
+    df["cases_as_returned"] = df.cases
+    df.loc[df.suppression == "Data suppressed", "cases"] = np.nan
     return df
 
 
@@ -106,13 +114,25 @@ def main():
     df["rate_census_per_100k"] = df.cases / df.census_population * 1e5
     df["rate_basis"] = np.where(cong, "per 100,000 live births (CDC)", "per 100,000 population")
     df["cases_available"] = df.cases.notna()
+    df["rate_source"] = np.where(df.cdc_rate.notna(), "CDC", "")
 
     # Derived early and total syphilis (sum of component counts; only when all components present)
     key = ["level", "geography", "fips", "year", "sex", "age_group"]
     def derive(names, label):
-        s = df[df.indicator.isin(names)].pivot_table(index=key, columns="indicator", values="cases", aggfunc="first")
+        comp = df[df.indicator.isin(names)]
+        s = comp.pivot_table(index=key, columns="indicator", values="cases", aggfunc="first", dropna=False)
         s = s.reindex(columns=names)
-        tot = s.sum(axis=1, min_count=len(names)).where(s.notna().all(axis=1)).rename("cases").reset_index()
+        r = comp.pivot_table(index=key, columns="indicator", values="cases_as_returned", aggfunc="first", dropna=False)
+        r = r.reindex(index=s.index, columns=names)
+        sup = (comp.assign(x=comp.suppression == "Data suppressed")
+               .pivot_table(index=key, columns="indicator", values="x", aggfunc="first", dropna=False)
+               .reindex(index=s.index, columns=names).fillna(False).astype(bool).any(axis=1))
+        tot = pd.DataFrame({
+            "cases": s.sum(axis=1, min_count=len(names)).where(s.notna().all(axis=1)),
+            "cases_as_returned": r.sum(axis=1, min_count=len(names)).where(r.notna().all(axis=1)),
+            "component_suppressed": sup}).reset_index()
+        # one derived row wherever CDC returned at least one component count (as in v1.0.0)
+        tot = tot[r.notna().any(axis=1).to_numpy()]
         tot["indicator"] = label
         return tot
     early = derive(["ps_syphilis", "early_non_ps_syphilis"], "early_syphilis")
@@ -123,22 +143,27 @@ def main():
     der = der.merge(cen, on=["fips", "year", "sex", "age_group"], how="left")
     der["rate_census_per_100k"] = der.cases / der.census_population * 1e5
     der["rate_basis"] = "per 100,000 population"
-    der["suppression"] = np.where(der.cases.notna(), "Derived (sum of CDC components)", "Not available")
+    der["suppression"] = np.select(
+        [der.cases.notna(), der.component_suppressed],
+        ["Derived (sum of CDC components)", "Derived: not available (a component is suppressed by CDC)"],
+        "Derived: not available (a component is missing)")
     der["cases_available"] = der.cases.notna()
     # CDC population for derived rows = CDC denominator of the P&S row (same population)
     ps = df[df.indicator == "ps_syphilis"][key + ["cdc_population"]]
     der = der.merge(ps, on=key, how="left")
     der["cdc_rate"] = der.cases / der.cdc_population * 1e5
+    der["rate_source"] = np.where(der.cdc_rate.notna(), "Calculated (summed count / CDC P&S denominator)", "")
 
     keep = ["level", "geography", "fips", "year", "indicator", "sex", "age_group", "cases",
-            "cdc_rate", "cdc_population", "census_population", "rate_census_per_100k",
-            "rate_basis", "suppression", "cases_available"]
+            "cases_as_returned", "cdc_rate", "rate_source", "cdc_population", "census_population",
+            "rate_census_per_100k", "rate_basis", "suppression", "cases_available"]
     panel = pd.concat([df[keep], der[keep]], ignore_index=True)
     order = ["chlamydia", "ps_syphilis", "early_non_ps_syphilis", "early_syphilis",
              "unknown_duration_late_syphilis", "congenital_syphilis", "total_syphilis"]
     panel["indicator"] = pd.Categorical(panel.indicator, order, ordered=True)
     panel = panel.sort_values(["level", "fips", "indicator", "year", "sex", "age_group"]).reset_index(drop=True)
     panel["cases"] = panel.cases.astype("Int64")
+    panel["cases_as_returned"] = panel.cases_as_returned.astype("Int64")
     panel["cdc_population"] = panel.cdc_population.astype("Int64")
     panel["census_population"] = panel.census_population.round().astype("Int64")
     panel["rate_census_per_100k"] = panel.rate_census_per_100k.round(2)
@@ -148,9 +173,16 @@ def main():
     # Convenience files
     tot = panel[(panel.sex == "both") & (panel.age_group == "all_ages")]
     wide = tot.pivot_table(index=["level", "geography", "fips", "year"], columns="indicator",
-                           values="cases", aggfunc="first", observed=True)
+                           values="cases", aggfunc="first", observed=True, dropna=False)
     wide.columns = [f"{c}_cases" for c in wide.columns]
-    wide = wide.reset_index()
+    # keep a geography-year if CDC returned any count for it (so suppressed years stay visible)
+    has_any = tot.groupby(["level", "geography", "fips", "year"]).cases_as_returned.apply(lambda x: x.notna().any())
+    wide = wide[has_any.reindex(wide.index).fillna(False).astype(bool)]
+    supp = (tot[tot.suppression.isin(["Data suppressed", "Derived: not available (a component is suppressed by CDC)"])]
+            .groupby(["level", "geography", "fips", "year"]).indicator
+            .apply(lambda x: ";".join(sorted(map(str, x)))).rename("suppressed_by_cdc"))
+    wide = wide.join(supp).reset_index()
+    wide["suppressed_by_cdc"] = wide.suppressed_by_cdc.fillna("")
     pop = cen[(cen.sex == "both") & (cen.age_group == "all_ages")][["fips", "year", "census_population"]]
     wide = wide.merge(pop, on=["fips", "year"], how="left")
     wide.to_csv(OUT / "sti_state_panel_totals_wide.csv", index=False)
