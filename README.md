@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24721063.svg)](https://doi.org/10.5281/zenodo.24721063)
 
-This DOI always points to the latest version. Version 1.1.0: https://doi.org/@@PANEL_DOI@@ · Version 1.0.0: https://doi.org/10.5281/zenodo.24721064
+This DOI always points to the latest version. Version 1.1.0: https://doi.org/10.5281/zenodo.25342115 · Version 1.0.0: https://doi.org/10.5281/zenodo.24721064
 
 A tidy, documented panel of reported syphilis and chlamydia cases for the United States, the 50 states, the District of Columbia, five U.S. territories and two freely associated states, by year, sex and age group, with matching Census population denominators and rates.
 
@@ -91,7 +91,7 @@ The `manuscript/` folder regenerates every number, table and figure in the paper
 
 Please cite the archived release:
 
-> Lawal, M. (2026). *U.S. State Syphilis and Chlamydia Surveillance Panel, 2000–2024* (Version 1.1.0) [Data set]. Zenodo. https://doi.org/@@PANEL_DOI@@
+> Lawal, M. (2026). *U.S. State Syphilis and Chlamydia Surveillance Panel, 2000–2024* (Version 1.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25342115
 
 A machine-readable citation is in `CITATION.cff`.
 

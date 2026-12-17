@@ -1,6 +1,6 @@
 # Changelog: State STI Forecast Benchmark
 
-## 1.1.0 (@@RELEASE_DATE@@)
+## 1.1.0 (2026-12-17)
 
 Built on panel version 1.1.0. All forecasts were regenerated, so every score differs from 1.0.0.
 

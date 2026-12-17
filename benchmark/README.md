@@ -2,13 +2,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24755669.svg)](https://doi.org/10.5281/zenodo.24755669)
 
-This DOI always points to the latest version. Version 1.1.0: https://doi.org/@@BENCH_DOI@@ · Version 1.0.0: https://doi.org/10.5281/zenodo.24755670
+This DOI always points to the latest version. Version 1.1.0: https://doi.org/10.5281/zenodo.25342117 · Version 1.0.0: https://doi.org/10.5281/zenodo.24755670
 
 A fixed, open standard for comparing forecasts of reported syphilis and chlamydia cases in U.S. states. It defines the forecasting task, the years and horizons that are scored and the scoring rules, and it publishes scored forecasts from six simple reference methods against which other forecasting methods can be compared.
 
 **Author:** Maruf Lawal, Independent Researcher (ORCID [0000-0002-8879-0267](https://orcid.org/0000-0002-8879-0267)), maruflawal07@gmail.com
 
-**Data:** U.S. State Syphilis and Chlamydia Surveillance Panel, version 1.1.0, https://doi.org/@@PANEL_DOI@@. A copy of the panel's wide table is bundled in `data/panel_totals_wide.csv`, checked by its SHA-256 fingerprint before scoring, so forecasts can be scored from this release alone. Regenerating the baseline forecasts from scratch also needs only this file. All case counts originate from CDC NCHHSTP AtlasPlus.
+**Data:** U.S. State Syphilis and Chlamydia Surveillance Panel, version 1.1.0, https://doi.org/10.5281/zenodo.25342115. A copy of the panel's wide table is bundled in `data/panel_totals_wide.csv`, checked by its SHA-256 fingerprint before scoring, so forecasts can be scored from this release alone. Regenerating the baseline forecasts from scratch also needs only this file. All case counts originate from CDC NCHHSTP AtlasPlus.
 
 ## What changed in version 1.1.0
 
@@ -117,8 +117,8 @@ This regenerates the forecasts and checks that they reproduce the archived file 
 
 Forecasts, results and figures: CC BY 4.0. Code: MIT. The bundled panel table is CC BY 4.0 (from the panel release); its source data are U.S. government works. See `LICENSE-DATA.md`. Please cite both the benchmark and the panel:
 
-> Lawal, M. (2026). *State STI Forecast Benchmark: baseline forecasts for U.S. state syphilis and chlamydia cases* (Version 1.1.0) [Data set]. Zenodo. https://doi.org/@@BENCH_DOI@@
+> Lawal, M. (2026). *State STI Forecast Benchmark: baseline forecasts for U.S. state syphilis and chlamydia cases* (Version 1.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25342117
 
-> Lawal, M. (2026). *U.S. State Syphilis and Chlamydia Surveillance Panel, 2000–2024* (Version 1.1.0) [Data set]. Zenodo. https://doi.org/@@PANEL_DOI@@
+> Lawal, M. (2026). *U.S. State Syphilis and Chlamydia Surveillance Panel, 2000–2024* (Version 1.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25342115
 
 A machine-readable citation is in `CITATION.cff` in this folder.

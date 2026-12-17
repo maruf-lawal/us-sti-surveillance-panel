@@ -1,7 +1,7 @@
 {
   "title": "U.S. State Syphilis and Chlamydia Surveillance Panel, 2000–2024",
   "version": "1.1.0",
-  "doi": "@@PANEL_DOI@@",
+  "doi": "10.5281/zenodo.25342115",
   "resource_type": "dataset",
   "creators": [
     {

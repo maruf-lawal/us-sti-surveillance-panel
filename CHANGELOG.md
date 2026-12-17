@@ -1,6 +1,6 @@
 # Changelog: U.S. State Syphilis and Chlamydia Surveillance Panel
 
-## 1.1.0 (@@RELEASE_DATE@@)
+## 1.1.0 (2026-12-17)
 
 Same raw files as 1.0.0 (downloaded 1 December 2026; fingerprints unchanged). Changes:
 

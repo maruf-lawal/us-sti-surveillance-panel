@@ -20,7 +20,7 @@ BENCH = ROOT / "benchmark"
 PANEL = BENCH / "data/panel_totals_wide.csv"
 PANEL_SHA256 = "957f90032a0cd1f5c419ba1b12d869c340844fe1b82d87ac39d9e0de95c6b416"
 PANEL_VERSION = "1.1.0"
-PANEL_DOI = "@@PANEL_DOI@@"
+PANEL_DOI = "10.5281/zenodo.25342115"
 
 INDICATORS = ["chlamydia", "ps_syphilis", "early_syphilis", "congenital_syphilis"]
 HORIZONS = [1, 2, 3]
